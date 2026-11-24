@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build a Unity-recording demo package for a mined responsive scenario."""
+"""Build a Unity-recording demo package for a mined responsive scenario.
+
+Writes replay JSONs for the Unity project (DT/), which is not included in this repository.
+"""
 
 from __future__ import annotations
 

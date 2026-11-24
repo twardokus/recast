@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build a small SUMO/OSM-aligned Sionna validation scene.
 
-Default mode uses the checked-in Bailey SUMO scenario. Optional OSM download
+Default mode uses the Bailey SUMO scenario (sumo_scenarios/sumo_scenarios/bailey/), which is
+not included in this repository; pass another network or use OSM download mode. Optional OSM download
 mode uses SUMO's osmGet.py/osmBuild.py tools and writes everything under
 ``sionna-testing/osm-artifacts``.
 """

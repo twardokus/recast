@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a cv-digital-twin result run as a Unity recorded replay.
+"""Export a RECAST result run as a Unity recorded replay.
 
 The Unity project already consumes SimulationFrame JSON objects through its
 Simulator. This tool converts a single result directory's trajectories.csv into

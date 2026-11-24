@@ -1,4 +1,4 @@
-# Shepherd item 4: sensitivity of safety outcomes to driver and deployment assumptions.
+# Sensitivity of safety outcomes to driver and deployment assumptions.
 # One-factor-at-a-time sweeps around the default (human reaction model, required braking,
 # full penetration); run each sweep by uncommenting one [sweep] block, or copy this file.
 name = "sensitivity_driver"

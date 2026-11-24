@@ -7,6 +7,11 @@ results/
 runtime_logs/
 paper-results/out/
 
+# SUMO outputs that scenario configs write next to themselves
+tripinfos.xml
+stats.xml
+edgeData.xml
+
 # Node (bridge dependency; install with `npm install`)
 node_modules/
 

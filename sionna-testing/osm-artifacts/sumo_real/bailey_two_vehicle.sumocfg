@@ -1,4 +1,5 @@
 <configuration>
+  <!-- The Bailey network referenced below is not included in this repository. -->
   <input>
     <net-file value="../../../sumo_scenarios/sumo_scenarios/bailey/osm.net.xml.gz"/>
     <route-files value="bailey_two_vehicle.rou.xml"/>

@@ -37,23 +37,10 @@ run_mode replay
 run_mode naive-shadow
 run_mode repaired-shadow
 
-if [[ "$RESULTS_ROOT" = /* ]]; then
-  matlab_results_root="$RESULTS_ROOT"
-else
-  matlab_results_root="$PWD/$RESULTS_ROOT"
-fi
-
 cat <<EOF
 
 Framework comparison complete.
 Results root: $RESULTS_ROOT
-
-MATLAB:
-  resultsRoot = "$matlab_results_root";
-  seedFilter = $SEED;
-  experimentTag = "Framework comparison";
-  maxRunsToPlot = [];
-  run("$PWD/kalman-analysis/analyze_experiment_group.m")
 
 Python visualization:
   python3 tools/visualize_sumo_replay.py --results-root "$RESULTS_ROOT" --modes replay,repaired-shadow

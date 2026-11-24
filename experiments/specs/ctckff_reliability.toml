@@ -1,4 +1,4 @@
-# CTC-KFF under measurement delay and unreliable sensing (shepherd items 3/4), and the rollback
+# CTC-KFF under measurement delay and unreliable sensing, and the rollback
 # ablation: arrival-time Kalman updates (no correction), time-compensated updates of the current
 # state only (no rollback), and observation-time repair with replay (CTC-KFF), across delay ranges
 # and drop rates.

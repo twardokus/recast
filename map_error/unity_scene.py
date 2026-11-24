@@ -9,6 +9,7 @@ Overview
 	applies map errors to its buildings, and saves the map and each error
 	as a ray tracing scene plus screenshots. Unity runs in batch mode
 	(DT/Assets/Editor/MapErrorStudy); the editor does not need to be open.
+	Requires the Unity project (DT/), which is not included in this repository.
 
 Usage
 

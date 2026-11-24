@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render SUMO responsiveness artifacts from cv-digital-twin result folders.
+"""Render SUMO responsiveness artifacts from RECAST result folders.
 
 The tool consumes the behavior-oriented logs emitted by the C++ runner:
 
@@ -1219,7 +1219,7 @@ def render_replay_html(run_data, events_by_label, attack_events_by_label, roads,
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>CV Digital Twin Responsiveness Replay</title>
+  <title>RECAST Responsiveness Replay</title>
   <style>
     body {{ margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f7f7f7; color: #222; }}
     main {{ max-width: {width + 520}px; margin: 24px auto; background: white; padding: 18px 20px 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.10); }}

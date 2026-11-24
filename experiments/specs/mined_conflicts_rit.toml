@@ -1,4 +1,4 @@
-# Responsive vs. non-responsive evaluation over the mined RIT conflict set (Fig. 12/13 analogue).
+# Responsive vs. non-responsive evaluation over the mined RIT conflict set (cf. Figs. 11-12).
 # Scenarios: scenarios/mined/rit/C01..C20, mined outcome-blind by
 #   python3 scripts/mine_intersection_conflict.py --max-movement-pairs 40 --finalists 20 \
 #     --background-vehicles 20 --min-background-routes 10 --export-set scenarios/mined/rit \
@@ -6,7 +6,8 @@
 # In every scenario vehicle 1 ignores junction right-of-way and V2V warnings (--unsafe-vehicle 1);
 # vehicle 0 has priority and is the one V2V can warn. Pair metrics are computed for vehicles 0 and 1.
 #
-# Add a ray-traced arm once a Sionna channel map for the RIT scene exists:
+# To add a ray-traced arm, point channel-map-csv at a Sionna channel map of the RIT scene
+# (not included in this repository; see tools/generate_sionna_channel_map.py):
 #   [[variants]]
 #   name = "bsm_raytraced"
 #   flags = { reactive-v2x = true, channel-model = "spatial-replay", channel-map-csv = "path/to/rit_map.csv" }

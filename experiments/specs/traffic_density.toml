@@ -1,4 +1,4 @@
-# Sensitivity to background traffic density (shepherd item 4): the mined RIT conflicts with
+# Sensitivity to background traffic density: the mined RIT conflicts with
 # background traffic scaled to 0x, 0.5x, 1x (as mined, 20 vehicles), and 2x, while the conflict pair
 # is unchanged. Variants come from scripts/scale_background_traffic.py and are selected per run,
 # so every density is paired with the same scenario and seed.

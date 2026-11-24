@@ -1,6 +1,6 @@
-# Promised revision sweeps (shepherd item 4): driver and alert-response assumptions, one factor
-# at a time around the revised default (human reaction model from driver_behavior.hpp, braking
-# at the required deceleration), over the mined RIT conflict set.
+# Driver and alert-response assumptions, one factor at a time around the default (human
+# reaction model from driver_behavior.hpp, braking at the required deceleration), over the
+# mined RIT conflict set.
 #   reaction_alerted: median 0.53 s (Koppa's expected-event median) with the same log spread;
 #                     an assumption, since only the median is cited.
 #   reaction_slow:    median 1.65 s.

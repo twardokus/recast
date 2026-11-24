@@ -1,4 +1,4 @@
-# Shepherd item 3: isolate responsiveness and the channel while holding the scenario fixed.
+# Isolate responsiveness and the channel while holding the scenario fixed.
 # Arms:
 #   non_responsive      drivers never react to V2V (trace-replay-like reference)
 #   oracle              react to simulator ground truth (perfect, instantaneous information)

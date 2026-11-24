@@ -1,4 +1,4 @@
-# Alternative car-following models (Reviewer D): responsive vs. non-responsive under each model,
+# Alternative car-following models: responsive vs. non-responsive under each model,
 # paired within each model by compare_arms.py (the model is a sweep axis).
 name = "sensitivity_car_following"
 configs = "../../scenarios/mined/rit/*/scenario.conf"

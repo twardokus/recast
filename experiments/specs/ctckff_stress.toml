@@ -1,4 +1,4 @@
-# CTC-KFF stress tests (shepherd item 4): heavy-tailed measurement noise and sudden braking.
+# CTC-KFF stress tests: heavy-tailed measurement noise and sudden braking.
 # Measurement noise is Student-t with the same 2 m standard deviation (dof 0 = Gaussian), while
 # the filter still assumes Gaussian R; random maneuvers brake a vehicle at 6 m/s^2 for 2 s, which
 # the constant-velocity model does not anticipate. Uses the Section 6.1 delay/drop setting.

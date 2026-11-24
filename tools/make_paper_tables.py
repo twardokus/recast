@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Paper-ready LaTeX tables and a numbers sheet from the revision experiments.
+"""Paper-ready LaTeX tables and a numbers sheet from the experiments in experiments/specs/.
 
 Reads aggregated results under results/experiments/ (run each spec with
 experiments/run_experiments.py first) and writes, into the output directory:
 
-  ctckff_ablation.tex     Sec. 6.1: arrival-time KF vs. compensated KF (no rollback) vs. CTC-KFF
-  ctckff_stress.tex       Sec. 6.1: heavy-tailed noise and sudden-maneuver stress tests
-  ctckff_cost.tex         Sec. 4/6.1: estimator cost and accuracy vs. history depth
-  sensitivity.tex         Sec. 6.2: sensitivity of the V2V safety benefit over the mined conflict set
-  jamming.tex             Sec. 6.3: jamming dose-response
+  ctckff_ablation.tex     Sec. 6.1.3 (Table 2): arrival-time KF vs. compensated KF (no rollback) vs. CTC-KFF
+  ctckff_stress.tex       Sec. 6.1.3: heavy-tailed noise and sudden-maneuver stress tests
+  ctckff_cost.tex         Sec. 4: estimator cost and accuracy vs. history depth
+  sensitivity.tex         Sec. 6.2.3: sensitivity of the V2V safety benefit over the mined conflict set
+  jamming.tex             Sec. 6.2.3: jamming dose-response (Table 3 jamming rows)
   numbers.md              every headline number, with the experiment it comes from
 
 All safety metrics are means over scenario means (each scenario averaged over its seeds),
@@ -277,11 +277,10 @@ def safety_cells(rows, reference_rows) -> list[str]:
 
 def sensitivity(results: Path, out: Path, notes: list[str]) -> None:
     drv = load(results, "sensitivity_driver_new")
-    t3 = load(results, "table3_existing")
     cf = load(results, "sensitivity_car_following")
     dens = load(results, "traffic_density")
     by = lambda rows, key="variant": group(rows, key)  # noqa: E731
-    drv_g, t3_g = by(drv), by(t3)
+    drv_g = by(drv)
     ref = drv_g[("non_responsive",)]
 
     blocks: list[tuple[str, list[tuple[str, list]]]] = [
@@ -294,8 +293,6 @@ def sensitivity(results: Path, out: Path, notes: list[str]) -> None:
         ("Braking policy", [("Fixed 9 m/s$^2$", drv_g[("braking_fixed",)]),
                             ("Min.\\ decel.\\ 2.5 m/s$^2$", drv_g[("comfort_2_5",)]),
                             ("Min.\\ decel.\\ 4.5 m/s$^2$", drv_g[("comfort_4_5",)])]),
-        ("Warning DCA$^\\dagger$", [("20 m (instant reaction, 9 m/s$^2$)", t3_g[("baseline",)])] +
-                                    [(f"{d} m", t3_g[(f"warn_{d}",)]) for d in (12, 16, 24)]),
         ("BSM max.\\ age", [("100 ms", drv_g[("bsm_age_100",)]), ("1000 ms", drv_g[("bsm_age_1000",)])]),
         ("V2X penetration", [(f"{p}\\%", drv_g[(f"pen_{p}",)]) for p in (25, 50, 75)]),
         ("Channel", [("Ideal (all BSMs delivered)", drv_g[("channel_ideal",)])]),
@@ -315,8 +312,6 @@ def sensitivity(results: Path, out: Path, notes: list[str]) -> None:
              r"varying one factor at a time from the default. Coll.: pair collision rate; Sep.: closest separation; "
              r"PET: post-encroachment time (capped at 5\,s; crossing scenarios only); Exp.: time in the critical region "
              r"(TCA $\le$ 4\,s, DCA $\le$ 8\,m); PDR: network-wide BSM delivery ratio. Means over scenario means. "
-             r"$^\dagger$Run with an instant reaction and fixed 9\,m/s$^2$ braking, as in the original "
-             r"single-scenario analysis; compare with its own first row. "
              r"$^\ddagger$Entries are no response / response under that setting.}",
              r"\label{tab:sensitivity}",
              r"\begin{tabular}{@{}ll" + "c" * len(SAFETY_COLUMNS) + r"@{}}", r"\toprule",
@@ -350,13 +345,13 @@ def sensitivity(results: Path, out: Path, notes: list[str]) -> None:
         eb.append(f"{lab.replace('$\\times$', 'x')}: emergency braking {m * 100:+.0f}% (95% CI {(m - ci) * 100:+.0f}% to {(m + ci) * 100:+.0f}%), "
                   f"pair collisions {coll[0] * 100:.1f}% -> {coll[1] * 100:.1f}%")
     pen25 = drv_g[("pen_25",)]
-    notes += ["## Safety sensitivity (sensitivity_driver_new, table3_existing, sensitivity_car_following, traffic_density)",
+    notes += ["## Safety sensitivity (sensitivity_driver_new, sensitivity_car_following, traffic_density)",
               f"- default: pair collisions {fmt(mean(scenario_means(ref, 'pair_collision')), 1, True)} -> "
               f"{fmt(mean(scenario_means(drv_g[('baseline',)], 'pair_collision')), 1, True)}; separation "
               f"{fmt(mean(scenario_means(ref, 'pair_min_distance')))} -> {fmt(mean(scenario_means(drv_g[('baseline',)], 'pair_min_distance')))} m",
               f"- weakest setting, 25% penetration: collisions {fmt(mean(scenario_means(pen25, 'pair_collision')), 1, True)}, "
               f"separation {fmt(mean(scenario_means(pen25, 'pair_min_distance')))} m",
-              "- emergency-braking change with V2V response, by background traffic (replaces the 87.5% figure; "
+              "- emergency-braking change with V2V response, by background traffic ("
               "paired by scenario and seed, relative to no response):",
               *[f"  - {line}" for line in eb],
               "- caution: emergency-brake counts depend on the simulation step (1 ms here); collisions and separation are more robust.",
@@ -478,10 +473,10 @@ def main() -> int:
     parser.add_argument("--results", type=Path, default=REPO / "results" / "experiments")
     parser.add_argument("--ctckff-results", type=Path, default=REPO / "results" / "ctckff-history",
                         help="results root for the CTC-KFF specs (run with history-log)")
-    parser.add_argument("--out", type=Path, default=REPO / "docs" / "revision-report" / "paper-tables")
+    parser.add_argument("--out", type=Path, default=REPO / "results" / "paper-tables")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    notes = ["# Numbers for the revised paper", "",
+    notes = ["# Numbers for the paper", "",
              "Generated by tools/make_paper_tables.py; each section names the experiment spec it comes from.", ""]
     for step in (ctckff_ablation, ctckff_stress, ctckff_cost):
         step(args.ctckff_results, args.out, notes)

@@ -1,4 +1,4 @@
-# CTC-KFF cost vs. history depth and out-of-order rate (shepherd item 2): estimator CPU time,
+# CTC-KFF cost vs. history depth and out-of-order rate: estimator CPU time,
 # measurements re-applied by replays, and history buffer size. A window shorter than the maximum
 # delay discards late measurements (meta.timeline_stale_measurements), trading accuracy for memory.
 # Longer delays make more arrivals out of order and replays longer. The arrival-time KF is the

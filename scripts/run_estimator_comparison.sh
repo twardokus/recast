@@ -40,21 +40,9 @@ for comparison in $COMPARISONS; do
   run_comparison "$comparison"
 done
 
-if [[ "$RESULTS_ROOT" = /* ]]; then
-  matlab_results_root="$RESULTS_ROOT"
-else
-  matlab_results_root="$PWD/$RESULTS_ROOT"
-fi
-
 cat <<EOF
 
 Estimator baseline comparison complete.
 Results root: $RESULTS_ROOT
 
-MATLAB:
-  resultsRoot = "$matlab_results_root";
-  seedFilter = $SEED;
-  experimentTag = "CTC-KFF vs estimator baselines";
-  maxRunsToPlot = [];
-  run("$PWD/kalman-analysis/analyze_experiment_group.m")
 EOF

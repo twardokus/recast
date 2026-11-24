@@ -388,7 +388,7 @@ def build_parser():
         "--tx-power-dbm",
         type=float,
         default=22.0,
-        help="12 dBm + 5 dBi + 5 dBi (Table 2)",
+        help="12 dBm + 5 dBi + 5 dBi (Table 4)",
     )
     ap.add_argument("--rx-sensitivity-dbm", type=float, default=-90.0)
     ap.add_argument("--per-transition-db", type=float, default=1.5)
