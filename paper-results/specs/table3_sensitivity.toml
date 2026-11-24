@@ -1,0 +1,123 @@
+# Table 3 (Sec. 6.2.3): sensitivity of the V2V safety benefit, 20 mined conflict scenarios x 10 runs.
+# One factor at a time around the default (Wiedemann-99, human reaction model, braking at the
+# required deceleration, 100% penetration, stochastic channel, background traffic as mined).
+# All rows share scenarios and seeds, so every comparison is paired.
+#   reaction_alerted  median reaction 0.53 s (Koppa expected-event median), same log spread
+#   reaction_slow     median reaction 1.65 s
+#   impaired          heavily drunk + drowsy + 60-year-old driver adjustments
+#   jam_*             packet-drop jamming of the right-of-way violator's BSMs (vehicle 1); this is
+#                     a BSM-loss model, not the SPS resource-exhaustion attack of Sec. 6.2.4
+name = "table3_sensitivity"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+# Default
+[[variants]]
+name = "no_v2v"
+flags = {}
+
+[[variants]]
+name = "v2v"
+flags = { reactive-v2x = true }
+
+
+# Driver
+[[variants]]
+name = "reaction_alerted"
+flags = { reactive-v2x = true, reaction-log-mean = -0.635 }
+
+[[variants]]
+name = "reaction_slow"
+flags = { reactive-v2x = true, reaction-log-mean = 0.5 }
+
+[[variants]]
+name = "impaired"
+flags = { reactive-v2x = true, driver-alcohol = "heavily-drunk", driver-drowsiness = "drowsy", driver-age = 60 }
+
+[[variants]]
+name = "ignore_20"
+flags = { reactive-v2x = true, warning-ignore-chance = 0.2 }
+
+
+# Policy
+[[variants]]
+name = "braking_fixed"
+flags = { reactive-v2x = true, braking-policy = "fixed" }
+
+[[variants]]
+name = "bsm_age_1000"
+flags = { reactive-v2x = true, bsm-max-age = 1000 }
+
+
+# V2V penetration
+[[variants]]
+name = "pen_25"
+flags = { reactive-v2x = true, pen-rate = 0.25 }
+
+[[variants]]
+name = "pen_50"
+flags = { reactive-v2x = true, pen-rate = 0.5 }
+
+[[variants]]
+name = "pen_75"
+flags = { reactive-v2x = true, pen-rate = 0.75 }
+
+
+# Channel
+[[variants]]
+name = "channel_ideal"
+flags = { reactive-v2x = true, channel-model = "ideal" }
+
+
+# Car-following model
+[[variants]]
+name = "krauss_no_v2v"
+flags = { car-following-model = "Krauss" }
+
+[[variants]]
+name = "krauss"
+flags = { reactive-v2x = true, car-following-model = "Krauss" }
+
+[[variants]]
+name = "idm_no_v2v"
+flags = { car-following-model = "IDM" }
+
+[[variants]]
+name = "idm"
+flags = { reactive-v2x = true, car-following-model = "IDM" }
+
+
+# Background traffic (route variants made by scripts/scale_background_traffic.py)
+[[variants]]
+name = "traffic_none_no_v2v"
+flags = { sumo-route-file = "routes.bg0.rou.xml" }
+
+[[variants]]
+name = "traffic_none"
+flags = { reactive-v2x = true, sumo-route-file = "routes.bg0.rou.xml" }
+
+[[variants]]
+name = "traffic_2x_no_v2v"
+flags = { sumo-route-file = "routes.bg2.rou.xml" }
+
+[[variants]]
+name = "traffic_2x"
+flags = { reactive-v2x = true, sumo-route-file = "routes.bg2.rou.xml" }
+
+
+# Jamming
+[[variants]]
+name = "jam_50"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-target-vehicle = 1, attack-drop-rate = 0.5 }
+
+[[variants]]
+name = "jam_100"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-target-vehicle = 1, attack-drop-rate = 1.0 }

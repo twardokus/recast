@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+  <vType id="veh_passenger" vClass="passenger" length="4.5" minGap="0.2" accel="3.0" decel="8.0" emergencyDecel="9.0" sigma="0" maxSpeed="18.0" speedFactor="1.0" jmIgnoreFoeProb="0.850" jmIgnoreJunctionFoeProb="0.850" />
+  <vType id="veh_background" vClass="passenger" length="4.5" minGap="1.0" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.1" maxSpeed="14.0" speedFactor="0.9" jmIgnoreFoeProb="0.000" jmIgnoreJunctionFoeProb="0.000" />
+  <route id="cross_a" edges="-672778981#1 -21232573#0 23703752" />
+  <route id="cross_b" edges="20116617 21232573#1 262898541#0" />
+  <vehicle id="veh0" type="veh_passenger" route="cross_a" depart="0.600" departLane="best" departPos="286.70" departSpeed="max" color="0,0,0" />
+  <vehicle id="veh1" type="veh_passenger" route="cross_b" depart="0.600" departLane="best" departPos="440.44" departSpeed="max" color="0,150,120" />
+  <trip depart="1.200" departLane="best" departSpeed="max" from="-672778981#1" id="veh2" to="-977401631" type="veh_background" />
+  <trip depart="1.200" departLane="best" departSpeed="max" from="-672778981#1" id="veh22" to="-977401631" type="veh_background" departPos="random_free" />
+  <trip depart="1.650" departLane="best" departSpeed="max" from="-672778981#1" id="veh3" to="1355090294" type="veh_background" />
+  <trip depart="1.650" departLane="best" departSpeed="max" from="-672778981#1" id="veh23" to="1355090294" type="veh_background" departPos="random_free" />
+  <trip depart="2.100" departLane="best" departSpeed="max" from="-672778981#1" id="veh4" to="-124086104#2" type="veh_background" />
+  <trip depart="2.100" departLane="best" departSpeed="max" from="-672778981#1" id="veh24" to="-124086104#2" type="veh_background" departPos="random_free" />
+  <trip depart="2.550" departLane="best" departSpeed="max" from="20116617" id="veh5" to="21232573#1" type="veh_background" />
+  <trip depart="2.550" departLane="best" departSpeed="max" from="20116617" id="veh25" to="21232573#1" type="veh_background" departPos="random_free" />
+  <trip depart="3.000" departLane="best" departSpeed="max" from="21232573#1" id="veh6" to="1098370039" type="veh_background" />
+  <trip depart="3.000" departLane="best" departSpeed="max" from="21232573#1" id="veh26" to="1098370039" type="veh_background" departPos="random_free" />
+  <trip depart="3.450" departLane="best" departSpeed="max" from="1098370038" id="veh7" to="21232573#1" type="veh_background" />
+  <trip depart="3.450" departLane="best" departSpeed="max" from="1098370038" id="veh27" to="21232573#1" type="veh_background" departPos="random_free" />
+  <trip depart="3.900" departLane="best" departSpeed="max" from="-1355090294" id="veh8" to="21232573#1" type="veh_background" />
+  <trip depart="3.900" departLane="best" departSpeed="max" from="-1355090294" id="veh28" to="21232573#1" type="veh_background" departPos="random_free" />
+  <trip depart="4.350" departLane="best" departSpeed="max" from="20130842" id="veh9" to="21232573#1" type="veh_background" />
+  <trip depart="4.350" departLane="best" departSpeed="max" from="20130842" id="veh29" to="21232573#1" type="veh_background" departPos="random_free" />
+  <trip depart="4.800" departLane="best" departSpeed="max" from="20110142" id="veh10" to="-21232573#0" type="veh_background" />
+  <trip depart="4.800" departLane="best" departSpeed="max" from="20110142" id="veh30" to="-21232573#0" type="veh_background" departPos="random_free" />
+  <trip depart="5.250" departLane="best" departSpeed="max" from="180126049" id="veh11" to="-21232573#0" type="veh_background" />
+  <trip depart="5.250" departLane="best" departSpeed="max" from="180126049" id="veh31" to="-21232573#0" type="veh_background" departPos="random_free" />
+  <trip depart="5.700" departLane="best" departSpeed="max" from="1308547645#0" id="veh12" to="1098370043" type="veh_background" />
+  <trip depart="5.700" departLane="best" departSpeed="max" from="1308547645#0" id="veh32" to="1098370043" type="veh_background" departPos="random_free" />
+  <trip depart="6.150" departLane="best" departSpeed="max" from="1308547645#0" id="veh13" to="-1079927062" type="veh_background" />
+  <trip depart="6.150" departLane="best" departSpeed="max" from="1308547645#0" id="veh33" to="-1079927062" type="veh_background" departPos="random_free" />
+  <trip depart="6.600" departLane="best" departSpeed="max" from="672778984" id="veh14" to="1308547645#0" type="veh_background" />
+  <trip depart="6.600" departLane="best" departSpeed="max" from="672778984" id="veh34" to="1308547645#0" type="veh_background" departPos="random_free" />
+  <trip depart="7.050" departLane="best" departSpeed="max" from="-900175624" id="veh15" to="-20116617" type="veh_background" />
+  <trip depart="7.050" departLane="best" departSpeed="max" from="-900175624" id="veh35" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="7.500" departLane="best" departSpeed="max" from="1189890889" id="veh16" to="-20116617" type="veh_background" />
+  <trip depart="7.500" departLane="best" departSpeed="max" from="1189890889" id="veh36" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="7.950" departLane="best" departSpeed="max" from="1097875871" id="veh17" to="-20116617" type="veh_background" />
+  <trip depart="7.950" departLane="best" departSpeed="max" from="1097875871" id="veh37" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="8.400" departLane="best" departSpeed="max" from="-20127441#3" id="veh18" to="-20116617" type="veh_background" />
+  <trip depart="8.400" departLane="best" departSpeed="max" from="-20127441#3" id="veh38" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="8.850" departLane="best" departSpeed="max" from="20123316#2" id="veh19" to="-20116617" type="veh_background" />
+  <trip depart="8.850" departLane="best" departSpeed="max" from="20123316#2" id="veh39" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="9.300" departLane="best" departSpeed="max" from="20125860#0" id="veh20" to="-20116617" type="veh_background" />
+  <trip depart="9.300" departLane="best" departSpeed="max" from="20125860#0" id="veh40" to="-20116617" type="veh_background" departPos="random_free" />
+  <trip depart="9.750" departLane="best" departSpeed="max" from="1308529297" id="veh21" to="-20116617" type="veh_background" />
+  <trip depart="9.750" departLane="best" departSpeed="max" from="1308529297" id="veh41" to="-20116617" type="veh_background" departPos="random_free" />
+</routes>

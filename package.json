@@ -1,0 +1,8 @@
+{
+  "name": "recast-unity-bridge",
+  "private": true,
+  "description": "TCP-to-WebSocket bridge between the RECAST simulator and the Unity/WebGL digital shadow",
+  "dependencies": {
+    "ws": "8.19.0"
+  }
+}

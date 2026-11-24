@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sionna Temporary LOS Blocker Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; color: #222; }
+    figure { border: 1px solid #ddd; padding: 10px; background: #fafafa; max-width: 960px; }
+    img { max-width: 100%; height: auto; }
+    code { background: #f3f3f3; padding: 2px 4px; }
+  </style>
+</head>
+<body>
+  <h1>Sionna Temporary LOS Blocker Test</h1>
+  <p>A metal wall blocks the direct line of sight only when the receiver passes behind the middle of the wall.</p>
+  <p>For link 0 -> 1, Sionna produced 20 delivered samples and 21 blocked/no-path samples.</p>
+  <ul>
+    <li>Scene: <code>sionna-testing/blocker-artifacts/scene/los_blocker_scene.xml</code></li>
+    <li>Trajectory: <code>sionna-testing/blocker-artifacts/tables/blocker_trajectory.csv</code></li>
+    <li>Channel CSV: <code>sionna-testing/blocker-artifacts/tables/sionna_los_blocker_channel.csv</code></li>
+  </ul>
+  <figure><img src="plots/blocker_geometry.png" alt="Blocker geometry"><figcaption>Geometry: green links are delivered, red links are blocked.</figcaption></figure>
+  <figure><img src="plots/blocker_channel_metrics.png" alt="Blocker channel metrics"><figcaption>Channel response: finite LOS before/after obstacle, no path while blocked.</figcaption></figure>
+</body>
+</html>

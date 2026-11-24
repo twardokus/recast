@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+  <vType id="veh_passenger" vClass="passenger" length="4.5" minGap="0.2" accel="3.0" decel="8.0" emergencyDecel="9.0" sigma="0" maxSpeed="18.0" speedFactor="1.0" jmIgnoreFoeProb="0.850" jmIgnoreJunctionFoeProb="0.850" />
+  <vType id="veh_background" vClass="passenger" length="4.5" minGap="1.0" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.1" maxSpeed="14.0" speedFactor="0.9" jmIgnoreFoeProb="0.000" jmIgnoreJunctionFoeProb="0.000" />
+  <route id="cross_a" edges="-672778981#1 -21232573#0 23703752" />
+  <route id="cross_b" edges="20116617 21232573#1 262898541#0" />
+  <vehicle id="veh0" type="veh_passenger" route="cross_a" depart="0.600" departLane="best" departPos="286.70" departSpeed="max" color="0,0,0" />
+  <vehicle id="veh1" type="veh_passenger" route="cross_b" depart="0.600" departLane="best" departPos="440.44" departSpeed="max" color="0,150,120" />
+  <trip depart="1.650" departLane="best" departSpeed="max" from="-672778981#1" id="veh3" to="1355090294" type="veh_background" />
+  <trip depart="2.550" departLane="best" departSpeed="max" from="20116617" id="veh5" to="21232573#1" type="veh_background" />
+  <trip depart="3.450" departLane="best" departSpeed="max" from="1098370038" id="veh7" to="21232573#1" type="veh_background" />
+  <trip depart="4.350" departLane="best" departSpeed="max" from="20130842" id="veh9" to="21232573#1" type="veh_background" />
+  <trip depart="5.250" departLane="best" departSpeed="max" from="180126049" id="veh11" to="-21232573#0" type="veh_background" />
+  <trip depart="6.150" departLane="best" departSpeed="max" from="1308547645#0" id="veh13" to="-1079927062" type="veh_background" />
+  <trip depart="7.050" departLane="best" departSpeed="max" from="-900175624" id="veh15" to="-20116617" type="veh_background" />
+  <trip depart="7.950" departLane="best" departSpeed="max" from="1097875871" id="veh17" to="-20116617" type="veh_background" />
+  <trip depart="8.850" departLane="best" departSpeed="max" from="20123316#2" id="veh19" to="-20116617" type="veh_background" />
+  <trip depart="9.750" departLane="best" departSpeed="max" from="1308529297" id="veh21" to="-20116617" type="veh_background" />
+</routes>

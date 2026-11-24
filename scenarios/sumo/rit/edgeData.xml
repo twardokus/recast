@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-24T12:32:13.437099-05:00 by Eclipse SUMO libsumo v1_28_0+0089-79e42b50b22
+<libsumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/libsumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/Users/twardokg/recast/scenarios/sumo/rit/osm.net.xml.gz"/>
+        <route-files value="/Users/twardokg/recast/scenarios/sumo/rit/osm.passenger.trips.xml"/>
+        <additional-files value="/Users/twardokg/recast/scenarios/sumo/rit/osm.poly.xml.gz,/Users/twardokg/recast/scenarios/sumo/rit/output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="/Users/twardokg/recast/scenarios/sumo/rit/tripinfos.xml"/>
+        <statistic-output value="/Users/twardokg/recast/scenarios/sumo/rit/stats.xml"/>
+    </output>
+
+    <time>
+        <step-length value="0.001"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <collision.check-junctions value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+        <default.carfollowmodel value="W99"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="/Users/twardokg/recast/scenarios/sumo/rit/osm.view.xml"/>
+    </gui_only>
+
+</libsumoConfiguration>

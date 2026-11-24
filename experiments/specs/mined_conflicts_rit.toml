@@ -1,0 +1,39 @@
+# Responsive vs. non-responsive evaluation over the mined RIT conflict set (Fig. 12/13 analogue).
+# Scenarios: scenarios/mined/rit/C01..C20, mined outcome-blind by
+#   python3 scripts/mine_intersection_conflict.py --max-movement-pairs 40 --finalists 20 \
+#     --background-vehicles 20 --min-background-routes 10 --export-set scenarios/mined/rit \
+#     --app-arg=--car-following-model --app-arg=W99
+# In every scenario vehicle 1 ignores junction right-of-way and V2V warnings (--unsafe-vehicle 1);
+# vehicle 0 has priority and is the one V2V can warn. Pair metrics are computed for vehicles 0 and 1.
+#
+# Add a ray-traced arm once a Sionna channel map for the RIT scene exists:
+#   [[variants]]
+#   name = "bsm_raytraced"
+#   flags = { reactive-v2x = true, channel-model = "spatial-replay", channel-map-csv = "path/to/rit_map.csv" }
+name = "mined_conflicts_rit"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "bsm_ideal"
+flags = { reactive-v2x = true, channel-model = "ideal" }
+
+[[variants]]
+name = "bsm_stochastic"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "bsm_jammed"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 1.0, attack-target-vehicle = 1 }

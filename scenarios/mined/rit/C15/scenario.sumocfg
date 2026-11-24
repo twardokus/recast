@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sumoConfiguration>
+  <input>
+    <net-file value="../../../sumo/rit/osm.net.xml.gz"/>
+    <route-files value="routes.rou.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="30"/>
+  </time>
+  <processing>
+    <ignore-route-errors value="true"/>
+    <collision.action value="warn"/>
+    <collision.check-junctions value="true"/>
+  </processing>
+  <report>
+    <verbose value="false"/>
+    <no-step-log value="true"/>
+  </report>
+</sumoConfiguration>

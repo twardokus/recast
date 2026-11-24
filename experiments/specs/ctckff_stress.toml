@@ -1,0 +1,40 @@
+# CTC-KFF stress tests (shepherd item 4): heavy-tailed measurement noise and sudden braking.
+# Measurement noise is Student-t with the same 2 m standard deviation (dof 0 = Gaussian), while
+# the filter still assumes Gaussian R; random maneuvers brake a vehicle at 6 m/s^2 for 2 s, which
+# the constant-velocity model does not anticipate. Uses the Section 6.1 delay/drop setting.
+# maneuver_* metrics restrict error and NIS to maneuver windows.
+name = "ctckff_stress"
+config = "../configs/fixture_sumo.conf"
+duration_ms = 120000
+seeds = { start = 1, count = 5 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+history-log = true   # history_estimates.csv for the reconstructed-history error (timeline KF only)
+measurement-delay = true
+delay-min = 50
+delay-max = 10000
+measurement-drop-rate = 0.1
+maneuver-decel = 6
+maneuver-duration = 2
+
+[[variants]]
+name = "ctc_kff"
+flags = { timeline-kf = true }
+
+[[variants]]
+name = "arrival_time_kf"
+flags = { standard-kf = true }
+
+# Updates the current state with each late measurement, modeled against the state mapped back to
+# the observation time with R inflated by the process noise over the delay; the history is never
+# revised. (oosm-kf, which shifts the measurement by velocity x delay without inflating R, diverges
+# at these delays.)
+[[variants]]
+name = "compensated_kf"
+flags = { standard-kf = true, estimator-method = "compensated-kf" }
+
+[sweep]
+measurement-noise-dof = [0, 5, 3]
+maneuver-rate = [0, 2]

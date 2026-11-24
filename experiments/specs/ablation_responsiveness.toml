@@ -1,0 +1,35 @@
+# Shepherd item 3: isolate responsiveness and the channel while holding the scenario fixed.
+# Arms:
+#   non_responsive      drivers never react to V2V (trace-replay-like reference)
+#   oracle              react to simulator ground truth (perfect, instantaneous information)
+#   bsm_ideal           react only to received BSMs; every packet delivered
+#   bsm_stochastic      react only to received BSMs; stochastic channel
+# Add a ray-traced arm by pointing --channel-map-csv at a Sionna channel map for the scenario:
+#   [[variants]]
+#   name = "bsm_raytraced"
+#   flags = { reactive-v2x = true, channel-model = "spatial-replay", channel-map-csv = "path/to/map.csv" }
+name = "ablation_responsiveness"
+config = "../configs/fixture_sumo.conf"   # replace with the study scenario
+duration_ms = 600000
+seeds = { start = 1, count = 10 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+car-following-model = "W99"   # SUMO's built-in W99 parameters; see metadata sumo_car_following_model
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "oracle"
+flags = { reactive-v2x = true, alert-source = "ground-truth" }
+
+[[variants]]
+name = "bsm_ideal"
+flags = { reactive-v2x = true, channel-model = "ideal" }
+
+[[variants]]
+name = "bsm_stochastic"
+flags = { reactive-v2x = true, channel-model = "stochastic" }

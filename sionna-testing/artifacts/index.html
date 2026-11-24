@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sionna Channel Integration Artifacts</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; color: #222; }
+    h1, h2 { margin-bottom: 0.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    figure { margin: 0; border: 1px solid #ddd; padding: 10px; background: #fafafa; }
+    img { max-width: 100%; height: auto; display: block; }
+    figcaption { font-size: 13px; color: #555; margin-top: 8px; }
+    code { background: #f3f3f3; padding: 2px 4px; }
+    table { border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 7px 9px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Sionna Channel Integration Artifacts</h1>
+  <p>This report was generated from a short deterministic C++ run and the replay CSVs consumed by <code>--channel-model replay</code>.</p>
+
+  <h2>Generated Inputs</h2>
+  <table>
+    <tr><th>Item</th><th>Path</th></tr>
+    <tr><td>Trajectory run</td><td><code>sionna-testing/artifacts/runs/2026-06-16_10-47-33_artifact-trajectory-source</code></td></tr>
+    <tr><td>Free-space replay CSV</td><td><code>sionna-testing/artifacts/tables/free_space_channel.csv</code></td></tr>
+    <tr><td>Sionna empty-scene LOS replay CSV</td><td><code>sionna-testing/artifacts/tables/sionna_empty_los_channel.csv</code></td></tr>
+    <tr><td>Sionna street-canyon sample CSV</td><td><code>sionna-testing/artifacts/tables/sionna_street_canyon_channel.csv</code></td></tr>
+    <tr><td>Sionna scene inventory</td><td><code>sionna-testing/artifacts/tables/sionna_scene_inventory.csv</code></td></tr>
+  </table>
+
+  <h2>What To Look For</h2>
+  <p>The empty-scene Sionna check is a positive LOS sanity test: 22 of 22 generated ordered-link rows were marked delivered. The street-canyon sample is included to show that scene coordinates matter; arbitrary simulator coordinates can produce no valid paths until the SUMO/scene coordinate mapping is calibrated.</p>
+
+  <div class="grid">
+    <figure><img src="plots/trajectory_xy.png" alt="Vehicle trajectories used as channel-query input"><figcaption>Vehicle trajectories used as channel-query input</figcaption></figure>
+    <figure><img src="plots/channel_metrics.png" alt="Distance, path gain, and RSS from generated channel replay CSVs"><figcaption>Distance, path gain, and RSS from generated channel replay CSVs</figcaption></figure>
+    <figure><img src="plots/delivery_timeline.png" alt="Delivery decisions encoded in replay CSVs"><figcaption>Delivery decisions encoded in replay CSVs</figcaption></figure>
+    <figure><img src="plots/sionna_los_diagram.png" alt="Empty-scene Sionna LOS sanity-check diagram"><figcaption>Empty-scene Sionna LOS sanity-check diagram</figcaption></figure>
+    <figure><img src="plots/existing_scene_preview.png" alt="Existing rendered Sionna scene preview from sionna-testing/scene.png"><figcaption>Existing rendered Sionna scene preview from sionna-testing/scene.png</figcaption></figure>
+  </div>
+</body>
+</html>

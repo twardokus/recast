@@ -1,0 +1,5 @@
+# cell_size_m=10
+# coordinate_frame=deterministic-local
+sender_cell_x,sender_cell_y,receiver_cell_x,receiver_cell_y,delivered,distance_m,path_gain_db,rss_dbm,sinr_db,packet_success_probability,channel_model,detail
+0,0,10,-5,1,111.803399,-88.864,-65.864,29.066,1.0,free-space-smoke,deterministic-start
+10,-5,0,0,1,111.803399,-88.864,-65.864,29.066,1.0,free-space-smoke,deterministic-start

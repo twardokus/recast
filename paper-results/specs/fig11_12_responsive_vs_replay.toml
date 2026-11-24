@@ -1,0 +1,30 @@
+# Figs. 11-12 (Sec. 6.2.2): responsive evaluation vs. non-responsive trace replay on the 20 mined
+# conflict scenarios, 100 Monte Carlo seeds each.
+#   non_responsive  trace replay: vehicles never react to V2V (what an ns-3 overlay evaluates)
+#   recast          RECAST: drivers react to received BSMs (stochastic channel in this release)
+#   traci_disk      independent responsive SUMO/TraCI coupling with unit-disk reception
+# In every scenario vehicle 1 ignores right-of-way and V2V warnings; vehicle 0 can be warned.
+name = "fig11_12_responsive_vs_replay"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 100 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100      # RECAST only; the TraCI baseline ignores it
+trajectory-log-interval = 50
+channel-log = "none"          # RECAST only; the TraCI baseline ignores it
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "recast"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "traci_disk"
+app = "../../scripts/traci_responsive_baseline.py"
+flags = { reactive-v2x = true, channel-model = "disk", disk-range = 300 }

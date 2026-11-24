@@ -1,0 +1,77 @@
+# Promised revision sweeps (shepherd item 4): driver and alert-response assumptions, one factor
+# at a time around the revised default (human reaction model from driver_behavior.hpp, braking
+# at the required deceleration), over the mined RIT conflict set.
+#   reaction_alerted: median 0.53 s (Koppa's expected-event median) with the same log spread;
+#                     an assumption, since only the median is cited.
+#   reaction_slow:    median 1.65 s.
+name = "sensitivity_driver_new"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "baseline"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "reaction_alerted"
+flags = { reactive-v2x = true, reaction-log-mean = -0.635 }
+[[variants]]
+name = "reaction_slow"
+flags = { reactive-v2x = true, reaction-log-mean = 0.5 }
+
+[[variants]]
+name = "ignore_10"
+flags = { reactive-v2x = true, warning-ignore-chance = 0.1 }
+[[variants]]
+name = "ignore_20"
+flags = { reactive-v2x = true, warning-ignore-chance = 0.2 }
+
+[[variants]]
+name = "texting"
+flags = { reactive-v2x = true, driver-phone = "texting" }
+[[variants]]
+name = "impaired"
+flags = { reactive-v2x = true, driver-alcohol = "heavily-drunk", driver-drowsiness = "drowsy", driver-age = 60 }
+
+[[variants]]
+name = "braking_fixed"
+flags = { reactive-v2x = true, braking-policy = "fixed" }
+[[variants]]
+name = "comfort_2_5"
+flags = { reactive-v2x = true, comfortable-decel = 2.5 }
+[[variants]]
+name = "comfort_4_5"
+flags = { reactive-v2x = true, comfortable-decel = 4.5 }
+
+[[variants]]
+name = "bsm_age_100"
+flags = { reactive-v2x = true, bsm-max-age = 100 }
+[[variants]]
+name = "bsm_age_1000"
+flags = { reactive-v2x = true, bsm-max-age = 1000 }
+
+[[variants]]
+name = "pen_25"
+flags = { reactive-v2x = true, pen-rate = 0.25 }
+[[variants]]
+name = "pen_50"
+flags = { reactive-v2x = true, pen-rate = 0.5 }
+[[variants]]
+name = "pen_75"
+flags = { reactive-v2x = true, pen-rate = 0.75 }
+
+[[variants]]
+name = "channel_ideal"
+flags = { reactive-v2x = true, channel-model = "ideal" }

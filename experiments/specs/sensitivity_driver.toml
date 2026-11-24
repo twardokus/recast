@@ -1,0 +1,25 @@
+# Shepherd item 4: sensitivity of safety outcomes to driver and deployment assumptions.
+# One-factor-at-a-time sweeps around the default (human reaction model, required braking,
+# full penetration); run each sweep by uncommenting one [sweep] block, or copy this file.
+name = "sensitivity_driver"
+config = "../configs/fixture_sumo.conf"   # replace with the study scenario
+duration_ms = 600000
+seeds = { start = 1, count = 10 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+car-following-model = "W99"   # SUMO's built-in W99 parameters; see metadata sumo_car_following_model
+reactive-v2x = true
+
+[sweep]
+pen-rate = [0.25, 0.5, 0.75, 1.0]
+
+# Other axes (one at a time):
+# reaction-log-mean = [-0.63, -0.2, 0.17, 0.5]      # median reaction 0.53 s (alerted) .. 1.65 s
+# warning-ignore-chance = [0.0, 0.1, 0.2]
+# comfortable-decel = [2.5, 3.4, 4.5]
+# bsm-max-age = [100, 300, 1000]
+# braking-policy = ["required", "fixed"]
+# car-following-model = ["Krauss", "IDM", "W99"]
+# driver-phone = ["none", "talking", "texting"]

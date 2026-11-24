@@ -1,0 +1,29 @@
+# Paper Sec. 6.2.2 / Figs. 11-12: responsive evaluation vs. non-responsive trace replay on the
+# mined RIT conflict set, 100 Monte Carlo seeds per scenario. The non_responsive arm replays the
+# SUMO trace unchanged (vehicles never react to V2V), which is what the ns-3 overlay baseline
+# evaluates; its TCA/DCA depend only on the trace. traci_disk is the responsive TraCI baseline
+# (scripts/traci_responsive_baseline.py). Figures: tools/plot_responsive_vs_replay.py.
+name = "responsive_vs_replay"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 100 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100   # RECAST only; the baseline ignores it
+trajectory-log-interval = 50
+channel-log = "none"       # RECAST only; the baseline ignores it
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "recast"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "traci_disk"
+app = "../../scripts/traci_responsive_baseline.py"
+flags = { reactive-v2x = true, channel-model = "disk", disk-range = 300 }

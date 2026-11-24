@@ -1,0 +1,26 @@
+# Sensitivity to background traffic density (shepherd item 4): the mined RIT conflicts with
+# background traffic scaled to 0x, 0.5x, 1x (as mined, 20 vehicles), and 2x, while the conflict pair
+# is unchanged. Variants come from scripts/scale_background_traffic.py and are selected per run,
+# so every density is paired with the same scenario and seed.
+name = "traffic_density"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "bsm_stochastic"
+flags = { reactive-v2x = true }
+
+[sweep]
+sumo-route-file = ["routes.bg0.rou.xml", "routes.bg0.5.rou.xml", "routes.rou.xml", "routes.bg2.rou.xml"]

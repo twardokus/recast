@@ -1,0 +1,7 @@
+# cell_size_m=10.0
+# coordinate_frame=sumo
+# scene_origin_x=3219.85
+# scene_origin_y=698.2
+# source_net=sumo_scenarios/sumo_scenarios/bailey/osm.net.xml.gz
+sender_cell_x,sender_cell_y,receiver_cell_x,receiver_cell_y,sender_x,sender_y,receiver_x,receiver_y,sender_edge_id,sender_lane_id,sender_lane_pos,receiver_edge_id,receiver_lane_id,receiver_lane_pos,delivered,distance_m,path_gain_db,rss_dbm,sinr_db,packet_success_probability,channel_model,detail
+151,170,146,171,1507.510000,1704.190000,1460.301494,1708.129966,-101081051#1,-101081051#1_0,0.000000,-101081051#1,-101081051#1_0,50.000000,1,47.372633,-76.839695,-53.839695,41.090796,1.000000,sionna-rt-map,sample_spacing_m=50.0;max_distance_m=180.0

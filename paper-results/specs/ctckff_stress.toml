@@ -1,0 +1,36 @@
+# CTC-KFF stress tests (Sec. 6.1.3, last paragraph), at the 10 s / 10% loss setting of Table 2.
+#   measurement-noise-dof  Student-t measurement noise with the same 2 m std (0 = Gaussian);
+#                          the filter still assumes Gaussian R.
+#   maneuver-rate          random hard braking (6 m/s^2 for 2 s) per vehicle-minute, which the
+#                          constant-velocity model does not anticipate.
+name = "ctckff_stress"
+config = "../../experiments/configs/fixture_sumo.conf"
+duration_ms = 120000
+seeds = { start = 1, count = 5 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+history-log = true
+measurement-delay = true
+delay-min = 50
+delay-max = 10000
+measurement-drop-rate = 0.1
+maneuver-decel = 6
+maneuver-duration = 2
+
+[[variants]]
+name = "arrival_time_kf"
+flags = { standard-kf = true }
+
+[[variants]]
+name = "compensated_kf"
+flags = { standard-kf = true, estimator-method = "compensated-kf" }
+
+[[variants]]
+name = "ctc_kff"
+flags = { timeline-kf = true }
+
+[sweep]
+measurement-noise-dof = [0, 5, 3]
+maneuver-rate = [0, 2]

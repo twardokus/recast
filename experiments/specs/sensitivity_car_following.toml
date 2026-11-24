@@ -1,0 +1,23 @@
+# Alternative car-following models (Reviewer D): responsive vs. non-responsive under each model,
+# paired within each model by compare_arms.py (the model is a sweep axis).
+name = "sensitivity_car_following"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "responsive"
+flags = { reactive-v2x = true }
+
+[sweep]
+car-following-model = ["W99", "Krauss", "IDM"]

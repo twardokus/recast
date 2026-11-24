@@ -1,0 +1,23 @@
+# Sec. 6.2.1: closed-loop safety benefit of V2V in an urban network.
+# Rochester-area OSM network with SUMO passenger demand calibrated from NYSDOT traffic counts;
+# no NYSDOT data is included or needed. 10 simulated minutes, with and without V2V response.
+# Metrics: emergency-braking onsets (> 80% of maximum braking) and safety-hazard onsets
+# (same-lane TTC <= 4 s, or crossing TCA <= 4 s with DCA <= 8 m), normalized per vehicle.
+name = "nysdot_urban"
+config = "../configs/rit_urban.conf"
+duration_ms = 600000
+seeds = { start = 1, count = 5 }
+
+[base]
+car-following-model = "W99"
+state-log-interval = 1000
+trajectory-log-interval = 1000   # trajectories.csv is used to count distinct and active vehicles
+channel-log = "none"
+
+[[variants]]
+name = "no_v2v"
+flags = {}
+
+[[variants]]
+name = "v2v"
+flags = { reactive-v2x = true }

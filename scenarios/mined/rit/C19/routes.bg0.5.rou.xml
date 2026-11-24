@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+  <vType id="veh_passenger" vClass="passenger" length="4.5" minGap="0.2" accel="3.0" decel="8.0" emergencyDecel="9.0" sigma="0" maxSpeed="18.0" speedFactor="1.0" jmIgnoreFoeProb="0.850" jmIgnoreJunctionFoeProb="0.850" />
+  <vType id="veh_background" vClass="passenger" length="4.5" minGap="1.0" accel="2.6" decel="4.5" emergencyDecel="8.0" sigma="0.1" maxSpeed="14.0" speedFactor="0.9" jmIgnoreFoeProb="0.000" jmIgnoreJunctionFoeProb="0.000" />
+  <route id="cross_a" edges="-20123316#2 -20123316#1 -20123316#0" />
+  <route id="cross_b" edges="20125860#5 20125860#6 20125860#7" />
+  <route id="background_0" edges="-678006257#2 -678006257#1 -678006257#0" />
+  <route id="background_1" edges="678006257#1 -20125860#6 -20125860#5" />
+  <route id="background_2" edges="678006257#1 678006257#2 1431014196" />
+  <route id="background_3" edges="-678006257#1 -678006257#0 -20128721#0" />
+  <route id="background_4" edges="-678006257#1 20127441#2 20127441#3" />
+  <route id="background_5" edges="20128721#1 678006257#1 678006257#2" />
+  <route id="background_6" edges="20128721#1 -20127441#1 -20127441#0" />
+  <route id="background_7" edges="-20125860#6 -20125860#5 -20125860#4" />
+  <route id="background_8" edges="20123316#1 20123316#2" />
+  <route id="background_9" edges="-124086106#1 -124086106#0 -1430703869#1" />
+  <route id="background_10" edges="124086106#0 124086106#1 124086106#2" />
+  <route id="background_11" edges="124086106#1 -20124464" />
+  <route id="background_12" edges="-20125860#7 -678006257#1 -678006257#0" />
+  <route id="background_13" edges="-20125860#7 -20125860#6 -20125860#5" />
+  <route id="background_14" edges="20139428 20136531#1" />
+  <route id="background_15" edges="-20127441#2 678006257#1 678006257#2" />
+  <route id="background_16" edges="-20127441#2 -20127441#1 -20127441#0" />
+  <route id="background_17" edges="20127441#1 -678006257#0 -20128721#0" />
+  <route id="background_18" edges="20127441#1 20127441#2 20127441#3" />
+  <route id="background_19" edges="20128629#0 20128629#1" />
+  <vehicle id="veh0" type="veh_passenger" route="cross_a" depart="0.600" departLane="best" departPos="269.77" departSpeed="max" color="0,0,0" />
+  <vehicle id="veh1" type="veh_passenger" route="cross_b" depart="1.400" departLane="best" departPos="49.68" departSpeed="max" color="0,150,120" />
+  <vehicle id="veh3" type="veh_background" route="background_1" depart="2.000" departLane="best" departPos="random_free" departSpeed="14.00" color="180,120,70" />
+  <vehicle id="veh5" type="veh_background" route="background_3" depart="3.200" departLane="best" departPos="random_free" departSpeed="14.00" color="180,70,120" />
+  <vehicle id="veh6" type="veh_background" route="background_4" depart="3.800" departLane="best" departPos="random_free" departSpeed="14.00" color="90,150,80" />
+  <vehicle id="veh7" type="veh_background" route="background_5" depart="4.400" departLane="best" departPos="random_free" departSpeed="14.00" color="160,160,60" />
+  <vehicle id="veh11" type="veh_background" route="background_9" depart="5.200" departLane="best" departPos="random_free" departSpeed="14.00" color="180,70,120" />
+  <vehicle id="veh12" type="veh_background" route="background_10" depart="5.800" departLane="best" departPos="random_free" departSpeed="14.00" color="90,150,80" />
+  <vehicle id="veh13" type="veh_background" route="background_11" depart="6.400" departLane="best" departPos="random_free" departSpeed="14.00" color="160,160,60" />
+  <vehicle id="veh17" type="veh_background" route="background_15" depart="7.200" departLane="best" departPos="random_free" departSpeed="11.81" color="180,70,120" />
+  <vehicle id="veh18" type="veh_background" route="background_16" depart="7.800" departLane="best" departPos="random_free" departSpeed="11.81" color="90,150,80" />
+  <vehicle id="veh19" type="veh_background" route="background_17" depart="8.400" departLane="best" departPos="random_free" departSpeed="11.81" color="160,160,60" />
+</routes>

@@ -1,0 +1,367 @@
+<scene version="2.1.0">
+    <bsdf type="itu-radio-material" id="building-concrete">
+        <string name="type" value="concrete"/>
+        <float name="thickness" value="0.3"/>
+    </bsdf>
+
+    <shape type="ply" id="building-000">
+        <string name="filename" value="meshes/building_000.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-001">
+        <string name="filename" value="meshes/building_001.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-002">
+        <string name="filename" value="meshes/building_002.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-003">
+        <string name="filename" value="meshes/building_003.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-004">
+        <string name="filename" value="meshes/building_004.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-005">
+        <string name="filename" value="meshes/building_005.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-006">
+        <string name="filename" value="meshes/building_006.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-007">
+        <string name="filename" value="meshes/building_007.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-008">
+        <string name="filename" value="meshes/building_008.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-009">
+        <string name="filename" value="meshes/building_009.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-010">
+        <string name="filename" value="meshes/building_010.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-011">
+        <string name="filename" value="meshes/building_011.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-012">
+        <string name="filename" value="meshes/building_012.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-013">
+        <string name="filename" value="meshes/building_013.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-014">
+        <string name="filename" value="meshes/building_014.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-015">
+        <string name="filename" value="meshes/building_015.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-016">
+        <string name="filename" value="meshes/building_016.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-017">
+        <string name="filename" value="meshes/building_017.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-018">
+        <string name="filename" value="meshes/building_018.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-019">
+        <string name="filename" value="meshes/building_019.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-020">
+        <string name="filename" value="meshes/building_020.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-021">
+        <string name="filename" value="meshes/building_021.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-022">
+        <string name="filename" value="meshes/building_022.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-023">
+        <string name="filename" value="meshes/building_023.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-024">
+        <string name="filename" value="meshes/building_024.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-025">
+        <string name="filename" value="meshes/building_025.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-026">
+        <string name="filename" value="meshes/building_026.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-027">
+        <string name="filename" value="meshes/building_027.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-028">
+        <string name="filename" value="meshes/building_028.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-029">
+        <string name="filename" value="meshes/building_029.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-030">
+        <string name="filename" value="meshes/building_030.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-031">
+        <string name="filename" value="meshes/building_031.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-032">
+        <string name="filename" value="meshes/building_032.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-033">
+        <string name="filename" value="meshes/building_033.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-034">
+        <string name="filename" value="meshes/building_034.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-035">
+        <string name="filename" value="meshes/building_035.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-036">
+        <string name="filename" value="meshes/building_036.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-037">
+        <string name="filename" value="meshes/building_037.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-038">
+        <string name="filename" value="meshes/building_038.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-039">
+        <string name="filename" value="meshes/building_039.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-040">
+        <string name="filename" value="meshes/building_040.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-041">
+        <string name="filename" value="meshes/building_041.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-042">
+        <string name="filename" value="meshes/building_042.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-043">
+        <string name="filename" value="meshes/building_043.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-044">
+        <string name="filename" value="meshes/building_044.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-045">
+        <string name="filename" value="meshes/building_045.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-046">
+        <string name="filename" value="meshes/building_046.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-047">
+        <string name="filename" value="meshes/building_047.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-048">
+        <string name="filename" value="meshes/building_048.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-049">
+        <string name="filename" value="meshes/building_049.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-050">
+        <string name="filename" value="meshes/building_050.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-051">
+        <string name="filename" value="meshes/building_051.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-052">
+        <string name="filename" value="meshes/building_052.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-053">
+        <string name="filename" value="meshes/building_053.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-054">
+        <string name="filename" value="meshes/building_054.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-055">
+        <string name="filename" value="meshes/building_055.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-056">
+        <string name="filename" value="meshes/building_056.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-057">
+        <string name="filename" value="meshes/building_057.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-058">
+        <string name="filename" value="meshes/building_058.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+    <shape type="ply" id="building-059">
+        <string name="filename" value="meshes/building_059.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="building-concrete" name="bsdf"/>
+    </shape>
+
+</scene>

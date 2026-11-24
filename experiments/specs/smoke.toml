@@ -1,0 +1,23 @@
+# Quick end-to-end check of the harness and simulator (a couple of minutes in Release).
+name = "smoke"
+config = "../configs/fixture_sumo.conf"
+duration_ms = 90000
+seeds = { start = 1, count = 3 }
+
+# Flags applied to every run (CLI flag names without the leading dashes).
+[base]
+state-log-interval = 100
+channel-log = "none"
+
+# Ablation arms: each variant adds its own flags.
+[[variants]]
+name = "responsive"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+# Cartesian sweep; each combination runs once per seed.
+[sweep]
+pen-rate = [0.5, 1.0]

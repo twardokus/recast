@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One trip from osm.passenger.trips.xml, used to test the sumo-route-file option. -->
+<routes>
+    <vType id="veh_passenger" vClass="passenger"/>
+    <trip id="veh0" type="veh_passenger" depart="0.00" departLane="best" from="20114855#2" to="-108352070#0"/>
+</routes>

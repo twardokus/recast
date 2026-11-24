@@ -1,0 +1,19 @@
+# Build trees
+build*/
+cmake-build-*/
+
+# Run outputs
+results/
+runtime_logs/
+paper-results/out/
+
+# Node (bridge dependency; install with `npm install`)
+node_modules/
+
+# Python / editor / OS noise
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+.DS_Store

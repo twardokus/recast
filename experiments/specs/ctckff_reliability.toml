@@ -1,0 +1,37 @@
+# CTC-KFF under measurement delay and unreliable sensing (shepherd items 3/4), and the rollback
+# ablation: arrival-time Kalman updates (no correction), time-compensated updates of the current
+# state only (no rollback), and observation-time repair with replay (CTC-KFF), across delay ranges
+# and drop rates.
+# The 0.05-10 s / 10% drop point is the paper's Section 6.1 setting. SUMO ground truth is the
+# reference for errors.
+name = "ctckff_reliability"
+config = "../configs/fixture_sumo.conf"
+duration_ms = 120000
+seeds = { start = 1, count = 5 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+history-log = true   # history_estimates.csv for the reconstructed-history error (timeline KF only)
+measurement-delay = true
+delay-min = 50
+
+[[variants]]
+name = "ctc_kff"
+flags = { timeline-kf = true }
+
+[[variants]]
+name = "arrival_time_kf"
+flags = { standard-kf = true }
+
+# Updates the current state with each late measurement, modeled against the state mapped back to
+# the observation time with R inflated by the process noise over the delay; the history is never
+# revised. (oosm-kf, which shifts the measurement by velocity x delay without inflating R, diverges
+# at these delays.)
+[[variants]]
+name = "compensated_kf"
+flags = { standard-kf = true, estimator-method = "compensated-kf" }
+
+[sweep]
+delay-max = [500, 3000, 10000]
+measurement-drop-rate = [0.0, 0.1, 0.3, 0.5]

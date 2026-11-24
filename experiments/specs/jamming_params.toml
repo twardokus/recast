@@ -1,0 +1,41 @@
+# Jamming parameter sweep (shepherd item 4). Packet-drop jamming of the violator's links
+# (target vehicle 1) at several drop rates, and of all links; compare against "responsive".
+# Note: this is packet-drop jamming, not a model of the SPS resource-exhaustion attack.
+name = "jamming_params"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100
+trajectory-log-interval = 50
+channel-log = "none"
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "responsive"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "jam_v1_p25"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 0.25, attack-target-vehicle = 1 }
+[[variants]]
+name = "jam_v1_p50"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 0.5, attack-target-vehicle = 1 }
+[[variants]]
+name = "jam_v1_p75"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 0.75, attack-target-vehicle = 1 }
+[[variants]]
+name = "jam_v1_p100"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 1.0, attack-target-vehicle = 1 }
+[[variants]]
+name = "jam_all_p50"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 0.5, attack-target-vehicle = "all" }
+[[variants]]
+name = "jam_all_p100"
+flags = { reactive-v2x = true, attack-mode = "jam-v2x", attack-start = 0, attack-end = 60000, attack-drop-rate = 1.0, attack-target-vehicle = "all" }

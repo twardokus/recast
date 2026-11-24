@@ -1,0 +1,49 @@
+time,model,sender_id,receiver_id,delivered,distance_m,path_gain_db,rss_dbm,sinr_db,packet_success_probability,detail
+0.000,fspl,0,1,1,68.074918,-84.553960,-61.553960,33.376531,1.000000,deterministic free-space path loss
+0.000,rayleigh_seeded,0,1,1,68.074918,-90.219899,-67.219899,27.710592,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+0.000,rician_k6_seeded,0,1,1,68.074918,-83.531539,-60.531539,34.398952,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+0.500,fspl,0,1,1,65.682899,-84.243264,-61.243264,33.687227,1.000000,deterministic free-space path loss
+0.500,rayleigh_seeded,0,1,1,65.682899,-86.143266,-63.143266,31.787225,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+0.500,rician_k6_seeded,0,1,1,65.682899,-92.781312,-69.781312,25.149179,0.999999,seed=20260616; fspl plus Rician flat fading K=6 dB
+1.000,fspl,0,1,1,63.313002,-83.924075,-60.924075,34.006416,1.000000,deterministic free-space path loss
+1.000,rayleigh_seeded,0,1,1,63.313002,-86.292681,-63.292681,31.637810,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+1.000,rician_k6_seeded,0,1,1,63.313002,-81.318753,-58.318753,36.611738,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+1.500,fspl,0,1,1,61.082418,-83.612542,-60.612542,34.317949,1.000000,deterministic free-space path loss
+1.500,rayleigh_seeded,0,1,1,61.082418,-87.626574,-64.626574,30.303917,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+1.500,rician_k6_seeded,0,1,1,61.082418,-89.273021,-66.273021,28.657469,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+2.000,fspl,0,1,1,59.024207,-83.314821,-60.314821,34.615670,1.000000,deterministic free-space path loss
+2.000,rayleigh_seeded,0,1,1,59.024207,-80.221194,-57.221194,37.709297,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+2.000,rician_k6_seeded,0,1,1,59.024207,-85.344109,-62.344109,32.586382,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+2.500,fspl,0,1,1,57.130099,-83.031517,-60.031517,34.898974,1.000000,deterministic free-space path loss
+2.500,rayleigh_seeded,0,1,1,57.130099,-86.028219,-63.028219,31.902272,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+2.500,rician_k6_seeded,0,1,1,57.130099,-85.499572,-62.499572,32.430919,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+3.000,fspl,0,1,1,55.557449,-82.789063,-59.789063,35.141428,1.000000,deterministic free-space path loss
+3.000,rayleigh_seeded,0,1,1,55.557449,-83.269462,-60.269462,34.661029,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+3.000,rician_k6_seeded,0,1,1,55.557449,-84.462498,-61.462498,33.467993,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+3.500,fspl,0,1,1,54.107908,-82.559432,-59.559432,35.371059,1.000000,deterministic free-space path loss
+3.500,rayleigh_seeded,0,1,1,54.107908,-86.760244,-63.760244,31.170247,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+3.500,rician_k6_seeded,0,1,1,54.107908,-80.766140,-57.766140,37.164351,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+4.000,fspl,0,1,1,53.283217,-82.426026,-59.426026,35.504465,1.000000,deterministic free-space path loss
+4.000,rayleigh_seeded,0,1,1,53.283217,-98.983682,-75.983682,18.946809,0.999913,seed=20260616; fspl plus Rayleigh flat fading
+4.000,rician_k6_seeded,0,1,1,53.283217,-87.045248,-64.045248,30.885243,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+4.500,fspl,0,1,1,53.277451,-82.425086,-59.425086,35.505405,1.000000,deterministic free-space path loss
+4.500,rayleigh_seeded,0,1,1,53.277451,-80.788521,-57.788521,37.141970,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+4.500,rician_k6_seeded,0,1,1,53.277451,-81.783384,-58.783384,36.147107,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+5.000,fspl,0,1,1,53.847082,-82.517461,-59.517461,35.413030,1.000000,deterministic free-space path loss
+5.000,rayleigh_seeded,0,1,1,53.847082,-80.134130,-57.134130,37.796361,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+5.000,rician_k6_seeded,0,1,1,53.847082,-88.307081,-65.307081,29.623410,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+5.500,fspl,0,1,1,55.168536,-82.728047,-59.728047,35.202444,1.000000,deterministic free-space path loss
+5.500,rayleigh_seeded,0,1,1,55.168536,-98.681720,-75.681720,19.248771,0.999928,seed=20260616; fspl plus Rayleigh flat fading
+5.500,rician_k6_seeded,0,1,1,55.168536,-80.648559,-57.648559,37.281932,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+6.000,fspl,0,1,1,57.049842,-83.019306,-60.019306,34.911185,1.000000,deterministic free-space path loss
+6.000,rayleigh_seeded,0,1,1,57.049842,-85.320093,-62.320093,32.610398,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+6.000,rician_k6_seeded,0,1,1,57.049842,-80.231235,-57.231235,37.699256,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+6.500,fspl,0,1,1,59.457430,-83.378340,-60.378340,34.552151,1.000000,deterministic free-space path loss
+6.500,rayleigh_seeded,0,1,1,59.457430,-83.562019,-60.562019,34.368472,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+6.500,rician_k6_seeded,0,1,1,59.457430,-85.374526,-62.374526,32.555965,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+7.000,fspl,0,1,1,61.846636,-83.720539,-60.720539,34.209952,1.000000,deterministic free-space path loss
+7.000,rayleigh_seeded,0,1,1,61.846636,-78.824512,-55.824512,39.105979,1.000000,seed=20260616; fspl plus Rayleigh flat fading
+7.000,rician_k6_seeded,0,1,1,61.846636,-81.399159,-58.399159,36.531332,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB
+7.500,fspl,0,1,1,64.479705,-84.082678,-61.082678,33.847813,1.000000,deterministic free-space path loss
+7.500,rayleigh_seeded,0,1,1,64.479705,-91.677123,-68.677123,26.253368,0.999999,seed=20260616; fspl plus Rayleigh flat fading
+7.500,rician_k6_seeded,0,1,1,64.479705,-83.686116,-60.686116,34.244374,1.000000,seed=20260616; fspl plus Rician flat fading K=6 dB

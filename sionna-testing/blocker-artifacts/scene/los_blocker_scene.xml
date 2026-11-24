@@ -1,0 +1,12 @@
+<scene version="2.1.0">
+    <bsdf type="itu-radio-material" id="blocker-metal">
+        <string name="type" value="metal"/>
+        <float name="thickness" value="0.5"/>
+    </bsdf>
+
+    <shape type="ply" id="los-blocker-wall">
+        <string name="filename" value="meshes/los_blocker_wall.ply"/>
+        <boolean name="face_normals" value="true"/>
+        <ref id="blocker-metal" name="bsdf"/>
+    </shape>
+</scene>

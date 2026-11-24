@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-06-16 13:03:28 by Eclipse SUMO sumo Version 1.23.1
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="../../../sumo_scenarios/sumo_scenarios/bailey/osm.net.xml.gz"/>
+        <route-files value="bailey_two_vehicle.rou.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="bailey_two_vehicle_fcd.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="8.000"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="veh0" x="3246.77" y="670.95" angle="337.24" type="car" speed="8.00" pos="297.74" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3198.98" y="719.43" angle="27.94" type="car" speed="8.00" pos="0.00" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.10">
+        <vehicle id="veh0" x="3246.47" y="671.68" angle="337.24" type="car" speed="7.94" pos="298.54" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3199.33" y="720.14" angle="27.66" type="car" speed="7.87" pos="0.79" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.20">
+        <vehicle id="veh0" x="3246.16" y="672.41" angle="337.24" type="car" speed="7.91" pos="299.33" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3199.68" y="720.84" angle="27.37" type="car" speed="7.91" pos="1.58" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.30">
+        <vehicle id="veh0" x="3245.85" y="673.14" angle="337.24" type="car" speed="7.87" pos="300.11" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3200.03" y="721.56" angle="27.08" type="car" speed="7.94" pos="2.37" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.40">
+        <vehicle id="veh0" x="3245.50" y="673.85" angle="336.61" type="car" speed="7.99" pos="300.91" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3200.38" y="722.27" angle="26.80" type="car" speed="7.93" pos="3.16" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.50">
+        <vehicle id="veh0" x="3245.10" y="674.54" angle="335.26" type="car" speed="7.95" pos="301.71" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3200.74" y="722.98" angle="26.51" type="car" speed="7.99" pos="3.96" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.60">
+        <vehicle id="veh0" x="3244.70" y="675.22" angle="333.92" type="car" speed="7.89" pos="302.50" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3201.09" y="723.69" angle="26.32" type="car" speed="7.89" pos="4.75" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.70">
+        <vehicle id="veh0" x="3244.30" y="675.90" angle="332.57" type="car" speed="7.93" pos="303.29" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3201.44" y="724.40" angle="26.32" type="car" speed="7.96" pos="5.55" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.80">
+        <vehicle id="veh0" x="3243.90" y="676.58" angle="331.23" type="car" speed="7.91" pos="304.08" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3201.79" y="725.11" angle="26.32" type="car" speed="7.90" pos="6.34" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="0.90">
+        <vehicle id="veh0" x="3243.50" y="677.27" angle="329.88" type="car" speed="7.94" pos="304.88" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3202.14" y="725.83" angle="26.32" type="car" speed="7.97" pos="7.14" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="veh0" x="3243.09" y="677.95" angle="329.60" type="car" speed="7.93" pos="305.67" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3202.50" y="726.54" angle="26.32" type="car" speed="7.98" pos="7.93" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.10">
+        <vehicle id="veh0" x="3242.69" y="678.64" angle="329.60" type="car" speed="7.93" pos="306.46" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3202.85" y="727.26" angle="26.32" type="car" speed="8.00" pos="8.73" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.20">
+        <vehicle id="veh0" x="3242.30" y="679.32" angle="329.60" type="car" speed="7.87" pos="307.25" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3203.20" y="727.97" angle="26.32" type="car" speed="7.95" pos="9.53" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.30">
+        <vehicle id="veh0" x="3241.89" y="680.00" angle="329.60" type="car" speed="7.93" pos="308.04" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3203.56" y="728.68" angle="26.32" type="car" speed="7.92" pos="10.32" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.40">
+        <vehicle id="veh0" x="3241.49" y="680.69" angle="329.60" type="car" speed="7.98" pos="308.84" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3203.91" y="729.39" angle="26.32" type="car" speed="7.88" pos="11.11" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.50">
+        <vehicle id="veh0" x="3241.09" y="681.37" angle="329.60" type="car" speed="7.89" pos="309.63" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3204.26" y="730.10" angle="26.32" type="car" speed="7.99" pos="11.91" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.60">
+        <vehicle id="veh0" x="3240.69" y="682.05" angle="329.60" type="car" speed="7.88" pos="310.42" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3204.61" y="730.82" angle="26.32" type="car" speed="7.97" pos="12.70" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.70">
+        <vehicle id="veh0" x="3240.29" y="682.73" angle="329.60" type="car" speed="7.96" pos="311.21" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3204.97" y="731.53" angle="26.32" type="car" speed="7.98" pos="13.50" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.80">
+        <vehicle id="veh0" x="3239.89" y="683.41" angle="329.60" type="car" speed="7.88" pos="312.00" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3205.32" y="732.24" angle="26.32" type="car" speed="7.91" pos="14.29" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="1.90">
+        <vehicle id="veh0" x="3239.49" y="684.10" angle="329.60" type="car" speed="8.00" pos="312.80" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3205.67" y="732.95" angle="26.32" type="car" speed="7.93" pos="15.09" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="veh0" x="3239.09" y="684.78" angle="329.60" type="car" speed="7.88" pos="313.59" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3206.02" y="733.67" angle="26.32" type="car" speed="7.94" pos="15.88" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.10">
+        <vehicle id="veh0" x="3238.69" y="685.46" angle="329.60" type="car" speed="7.87" pos="314.37" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3206.37" y="734.37" angle="26.32" type="car" speed="7.89" pos="16.67" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.20">
+        <vehicle id="veh0" x="3238.29" y="686.14" angle="329.60" type="car" speed="7.90" pos="315.16" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3206.72" y="735.08" angle="26.32" type="car" speed="7.92" pos="17.46" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.30">
+        <vehicle id="veh0" x="3237.89" y="686.83" angle="329.60" type="car" speed="7.91" pos="315.96" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3207.08" y="735.80" angle="26.32" type="car" speed="7.99" pos="18.26" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.40">
+        <vehicle id="veh0" x="3237.49" y="687.51" angle="329.60" type="car" speed="7.96" pos="316.75" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3207.43" y="736.51" angle="26.32" type="car" speed="7.94" pos="19.05" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.50">
+        <vehicle id="veh0" x="3236.97" y="688.11" angle="327.75" type="car" speed="7.89" pos="317.54" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3207.78" y="737.22" angle="26.32" type="car" speed="7.93" pos="19.85" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.60">
+        <vehicle id="veh0" x="3236.43" y="688.70" angle="325.63" type="car" speed="7.97" pos="318.34" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3208.13" y="737.93" angle="26.32" type="car" speed="7.91" pos="20.64" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.70">
+        <vehicle id="veh0" x="3235.90" y="689.28" angle="323.52" type="car" speed="7.89" pos="319.13" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3208.48" y="738.64" angle="26.32" type="car" speed="7.93" pos="21.43" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.80">
+        <vehicle id="veh0" x="3235.37" y="689.86" angle="321.42" type="car" speed="7.91" pos="319.92" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3208.83" y="739.35" angle="26.32" type="car" speed="7.93" pos="22.22" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="2.90">
+        <vehicle id="veh0" x="3234.83" y="690.45" angle="319.30" type="car" speed="7.97" pos="320.71" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3209.18" y="740.06" angle="26.32" type="car" speed="7.93" pos="23.02" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="veh0" x="3234.29" y="691.04" angle="317.64" type="car" speed="7.97" pos="321.51" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3209.54" y="740.78" angle="26.32" type="car" speed="7.94" pos="23.81" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.10">
+        <vehicle id="veh0" x="3233.76" y="691.63" angle="317.64" type="car" speed="7.95" pos="322.31" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3209.89" y="741.49" angle="26.32" type="car" speed="7.96" pos="24.61" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.20">
+        <vehicle id="veh0" x="3233.23" y="692.21" angle="317.64" type="car" speed="7.88" pos="323.09" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3210.30" y="742.17" angle="27.12" type="car" speed="7.96" pos="25.40" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.30">
+        <vehicle id="veh0" x="3232.70" y="692.79" angle="317.64" type="car" speed="7.88" pos="323.88" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3210.71" y="742.85" angle="28.02" type="car" speed="7.94" pos="26.20" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.40">
+        <vehicle id="veh0" x="3232.16" y="693.38" angle="317.64" type="car" speed="7.96" pos="324.68" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3211.13" y="743.53" angle="28.93" type="car" speed="7.98" pos="27.00" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.50">
+        <vehicle id="veh0" x="3231.63" y="693.97" angle="317.64" type="car" speed="7.94" pos="325.47" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3211.54" y="744.21" angle="29.83" type="car" speed="7.92" pos="27.79" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.60">
+        <vehicle id="veh0" x="3231.09" y="694.55" angle="317.64" type="car" speed="7.91" pos="326.26" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3211.96" y="744.89" angle="30.74" type="car" speed="7.97" pos="28.58" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.70">
+        <vehicle id="veh0" x="3230.56" y="695.14" angle="317.64" type="car" speed="7.93" pos="327.06" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3212.37" y="745.56" angle="31.43" type="car" speed="7.92" pos="29.38" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.80">
+        <vehicle id="veh0" x="3229.92" y="695.61" angle="315.73" type="car" speed="7.99" pos="327.85" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3212.79" y="746.24" angle="31.43" type="car" speed="7.96" pos="30.17" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="3.90">
+        <vehicle id="veh0" x="3229.25" y="696.04" angle="313.02" type="car" speed="7.97" pos="328.65" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3213.20" y="746.92" angle="31.43" type="car" speed="8.00" pos="30.97" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="veh0" x="3228.58" y="696.46" angle="310.30" type="car" speed="7.95" pos="329.45" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3213.62" y="747.60" angle="31.43" type="car" speed="7.97" pos="31.77" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.10">
+        <vehicle id="veh0" x="3227.90" y="696.89" angle="307.57" type="car" speed="7.98" pos="330.24" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3214.03" y="748.28" angle="31.43" type="car" speed="7.94" pos="32.56" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.20">
+        <vehicle id="veh0" x="3227.23" y="697.31" angle="304.87" type="car" speed="7.94" pos="331.04" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3214.45" y="748.96" angle="31.43" type="car" speed="7.95" pos="33.36" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.30">
+        <vehicle id="veh0" x="3226.56" y="697.74" angle="302.32" type="car" speed="7.94" pos="331.83" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3214.86" y="749.64" angle="31.43" type="car" speed="7.96" pos="34.15" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.40">
+        <vehicle id="veh0" x="3225.89" y="698.16" angle="302.32" type="car" speed="7.94" pos="332.63" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3215.28" y="750.32" angle="31.43" type="car" speed="8.00" pos="34.95" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.50">
+        <vehicle id="veh0" x="3225.22" y="698.58" angle="302.32" type="car" speed="7.89" pos="333.42" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3215.70" y="751.00" angle="31.43" type="car" speed="7.99" pos="35.75" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.60">
+        <vehicle id="veh0" x="3224.55" y="699.01" angle="302.32" type="car" speed="7.98" pos="334.21" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3216.11" y="751.68" angle="31.43" type="car" speed="7.87" pos="36.54" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.70">
+        <vehicle id="veh0" x="3223.88" y="699.44" angle="302.32" type="car" speed="7.96" pos="335.01" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3216.52" y="752.36" angle="31.43" type="car" speed="7.99" pos="37.34" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.80">
+        <vehicle id="veh0" x="3223.21" y="699.86" angle="302.32" type="car" speed="7.91" pos="335.80" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3216.94" y="753.04" angle="31.43" type="car" speed="7.98" pos="38.14" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="4.90">
+        <vehicle id="veh0" x="3222.54" y="700.28" angle="302.32" type="car" speed="7.91" pos="336.59" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3217.35" y="753.72" angle="31.43" type="car" speed="7.97" pos="38.93" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="veh0" x="3221.88" y="700.70" angle="302.32" type="car" speed="7.88" pos="337.38" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3217.77" y="754.39" angle="31.43" type="car" speed="7.93" pos="39.73" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.10">
+        <vehicle id="veh0" x="3221.20" y="701.11" angle="302.06" type="car" speed="7.90" pos="338.17" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3218.18" y="755.07" angle="31.43" type="car" speed="7.91" pos="40.52" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.20">
+        <vehicle id="veh0" x="3220.50" y="701.49" angle="301.40" type="car" speed="7.98" pos="338.97" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3218.60" y="755.75" angle="31.43" type="car" speed="7.98" pos="41.32" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.30">
+        <vehicle id="veh0" x="3219.80" y="701.87" angle="300.74" type="car" speed="7.90" pos="339.76" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3219.01" y="756.42" angle="31.43" type="car" speed="7.88" pos="42.10" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.40">
+        <vehicle id="veh0" x="3219.10" y="702.25" angle="300.08" type="car" speed="7.97" pos="340.55" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3219.43" y="757.11" angle="31.43" type="car" speed="7.99" pos="42.90" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.50">
+        <vehicle id="veh0" x="3218.41" y="702.63" angle="299.42" type="car" speed="7.92" pos="341.35" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3219.84" y="757.78" angle="31.43" type="car" speed="7.92" pos="43.70" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.60">
+        <vehicle id="veh0" x="3217.71" y="703.01" angle="298.75" type="car" speed="7.99" pos="342.15" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3220.25" y="758.45" angle="31.43" type="car" speed="7.89" pos="44.48" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.70">
+        <vehicle id="veh0" x="3217.01" y="703.39" angle="298.57" type="car" speed="7.96" pos="342.94" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3220.66" y="759.13" angle="31.43" type="car" speed="7.94" pos="45.28" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.80">
+        <vehicle id="veh0" x="3216.31" y="703.77" angle="298.57" type="car" speed="7.98" pos="343.74" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3221.07" y="759.80" angle="31.43" type="car" speed="7.88" pos="46.07" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="5.90">
+        <vehicle id="veh0" x="3215.61" y="704.15" angle="298.57" type="car" speed="7.91" pos="344.53" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3221.49" y="760.48" angle="31.43" type="car" speed="7.87" pos="46.85" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="veh0" x="3214.91" y="704.53" angle="298.57" type="car" speed="7.95" pos="345.33" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3221.90" y="761.15" angle="31.43" type="car" speed="7.92" pos="47.65" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.10">
+        <vehicle id="veh0" x="3214.22" y="704.91" angle="298.57" type="car" speed="7.90" pos="346.12" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3222.32" y="761.83" angle="31.43" type="car" speed="8.00" pos="48.44" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.20">
+        <vehicle id="veh0" x="3213.52" y="705.29" angle="298.57" type="car" speed="7.95" pos="346.91" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3222.73" y="762.52" angle="31.43" type="car" speed="7.98" pos="49.24" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.30">
+        <vehicle id="veh0" x="3212.83" y="705.67" angle="298.57" type="car" speed="7.89" pos="347.70" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3223.14" y="763.19" angle="31.43" type="car" speed="7.89" pos="50.03" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.40">
+        <vehicle id="veh0" x="3212.13" y="706.05" angle="298.57" type="car" speed="7.97" pos="348.50" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3223.56" y="763.87" angle="31.43" type="car" speed="7.95" pos="50.83" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.50">
+        <vehicle id="veh0" x="3211.43" y="706.43" angle="298.57" type="car" speed="7.94" pos="349.29" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3223.97" y="764.55" angle="31.43" type="car" speed="7.96" pos="51.62" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.60">
+        <vehicle id="veh0" x="3210.74" y="706.80" angle="298.57" type="car" speed="7.87" pos="350.08" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3224.39" y="765.22" angle="31.43" type="car" speed="7.94" pos="52.42" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.70">
+        <vehicle id="veh0" x="3210.04" y="707.18" angle="298.57" type="car" speed="7.95" pos="350.87" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3224.80" y="765.90" angle="31.43" type="car" speed="7.94" pos="53.21" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.80">
+        <vehicle id="veh0" x="3209.35" y="707.56" angle="298.57" type="car" speed="7.90" pos="351.66" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3225.42" y="766.38" angle="35.04" type="car" speed="7.94" pos="54.01" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="6.90">
+        <vehicle id="veh0" x="3208.65" y="707.94" angle="298.57" type="car" speed="7.90" pos="352.45" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3226.09" y="766.81" angle="39.60" type="car" speed="7.96" pos="54.80" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="veh0" x="3207.96" y="708.32" angle="298.57" type="car" speed="7.94" pos="353.25" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3226.76" y="767.24" angle="44.21" type="car" speed="7.94" pos="55.60" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.10">
+        <vehicle id="veh0" x="3207.26" y="708.70" angle="298.57" type="car" speed="7.89" pos="354.04" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3227.42" y="767.67" angle="48.78" type="car" speed="7.87" pos="56.38" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.20">
+        <vehicle id="veh0" x="3206.56" y="709.08" angle="298.57" type="car" speed="7.97" pos="354.83" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3228.08" y="768.10" angle="53.33" type="car" speed="7.92" pos="57.18" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.30">
+        <vehicle id="veh0" x="3205.87" y="709.46" angle="298.57" type="car" speed="7.89" pos="355.62" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3228.75" y="768.53" angle="57.18" type="car" speed="7.93" pos="57.97" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.40">
+        <vehicle id="veh0" x="3205.18" y="709.83" angle="298.57" type="car" speed="7.90" pos="356.41" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3229.42" y="768.96" angle="57.18" type="car" speed="7.95" pos="58.76" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.50">
+        <vehicle id="veh0" x="3204.49" y="710.21" angle="298.57" type="car" speed="7.88" pos="357.20" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3230.09" y="769.39" angle="57.18" type="car" speed="7.96" pos="59.56" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.60">
+        <vehicle id="veh0" x="3203.79" y="710.59" angle="298.57" type="car" speed="7.91" pos="357.99" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3230.76" y="769.82" angle="57.18" type="car" speed="7.97" pos="60.36" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.70">
+        <vehicle id="veh0" x="3203.09" y="710.97" angle="298.57" type="car" speed="7.94" pos="358.78" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3231.42" y="770.25" angle="57.18" type="car" speed="7.92" pos="61.15" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.80">
+        <vehicle id="veh0" x="3202.40" y="711.35" angle="298.57" type="car" speed="7.94" pos="359.58" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3232.10" y="770.68" angle="57.18" type="car" speed="7.99" pos="61.95" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+    <timestep time="7.90">
+        <vehicle id="veh0" x="3201.70" y="711.73" angle="298.57" type="car" speed="7.89" pos="360.37" lane="-20120605#0_0" slope="0.00"/>
+        <vehicle id="veh1" x="3232.76" y="771.11" angle="57.18" type="car" speed="7.90" pos="62.74" lane="-20129337#0_0" slope="0.00"/>
+    </timestep>
+</fcd-export>

@@ -1,0 +1,40 @@
+# Shepherd item 3: responsive SUMO/TraCI baseline next to RECAST on the mined RIT conflict set.
+# The traci_* arms run scripts/traci_responsive_baseline.py, an independent closed-loop TraCI
+# coupling (0.1 s step, 10 Hz BSMs, unit-disk reception, no SPS/1609.2/ray tracing) whose drivers
+# use RECAST's alert and braking rules. So traci_disk vs bsm_stochastic holds the driver response
+# fixed and varies the coupling and communication model; traci_non_responsive checks that the two
+# couplings agree when nobody reacts. Reaction times are drawn by each program's own generator,
+# so arms agree in distribution, not run by run.
+name = "traci_baseline"
+configs = "../../scenarios/mined/rit/*/scenario.conf"
+seeds = { start = 1, count = 10 }
+pair = [0, 1]
+
+[base]
+unsafe-vehicle = 1
+car-following-model = "W99"
+state-log-interval = 100   # RECAST only; the baseline ignores it
+trajectory-log-interval = 50
+channel-log = "none"       # RECAST only; the baseline ignores it
+
+[[variants]]
+name = "non_responsive"
+flags = {}
+
+[[variants]]
+name = "bsm_ideal"
+flags = { reactive-v2x = true, channel-model = "ideal" }
+
+[[variants]]
+name = "bsm_stochastic"
+flags = { reactive-v2x = true }
+
+[[variants]]
+name = "traci_non_responsive"
+app = "../../scripts/traci_responsive_baseline.py"
+flags = {}
+
+[[variants]]
+name = "traci_disk"
+app = "../../scripts/traci_responsive_baseline.py"
+flags = { reactive-v2x = true, channel-model = "disk", disk-range = 300 }

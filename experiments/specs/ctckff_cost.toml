@@ -1,0 +1,29 @@
+# CTC-KFF cost vs. history depth and out-of-order rate (shepherd item 2): estimator CPU time,
+# measurements re-applied by replays, and history buffer size. A window shorter than the maximum
+# delay discards late measurements (meta.timeline_stale_measurements), trading accuracy for memory.
+# Longer delays make more arrivals out of order and replays longer. The arrival-time KF is the
+# no-replay reference for CPU time.
+name = "ctckff_cost"
+config = "../configs/fixture_sumo.conf"
+duration_ms = 120000
+seeds = { start = 1, count = 5 }
+
+[base]
+state-log-interval = 100
+channel-log = "none"
+history-log = true   # history_estimates.csv for the reconstructed-history error (timeline KF only)
+measurement-delay = true
+delay-min = 50
+measurement-drop-rate = 0.1
+
+[[variants]]
+name = "ctc_kff"
+flags = { timeline-kf = true }
+
+[[variants]]
+name = "arrival_time_kf"
+flags = { standard-kf = true }
+
+[sweep]
+delay-max = [1000, 3000, 10000]
+timeline-window = [1000, 3000, 6000, 11000, 20000]
