@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Figures and numbers for paper Sec. 6.2.2 (Figs. 11-12) from experiments/specs/responsive_vs_replay.toml.
 
 Per scenario and arm, over the Monte Carlo seeds:

@@ -1,3 +1,5 @@
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 cmake_minimum_required(VERSION 3.10)
 project(recast)
 

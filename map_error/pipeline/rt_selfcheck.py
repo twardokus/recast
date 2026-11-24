@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python rt_selfcheck.py <scene_dir> <osm.net.xml.gz> <out_dir> [--name junction_a]
 

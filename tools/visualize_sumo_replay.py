@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Render SUMO responsiveness artifacts from RECAST result folders.
 
 The tool consumes the behavior-oriented logs emitted by the C++ runner:

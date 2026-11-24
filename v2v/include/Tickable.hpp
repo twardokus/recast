@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 #ifndef CV_DT_TICKABLE_HPP
 #define CV_DT_TICKABLE_HPP
 

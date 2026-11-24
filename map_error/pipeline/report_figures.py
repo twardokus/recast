@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python report_figures.py <junctions_dir> <sim_dir> <out_dir> [--nlos C07 C09 C10 C12 C15] [--junctions junction_a ...]
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Deze Lyu, Geoff Twardokus
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 // brew install cloudflared
 // cloudflared tunnel --url http://127.0.0.1:6001
 // node bridge.js

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Paper-ready LaTeX tables and a numbers sheet from the experiments in experiments/specs/.
 
 Reads aggregated results under results/experiments/ (run each spec with

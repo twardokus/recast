@@ -1,3 +1,5 @@
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Shared path discovery for the sionna-testing scripts.
 
 Everything is resolved relative to the repository root, or discovered on the

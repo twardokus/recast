@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Responsive SUMO/TraCI baseline: closed-loop V2V without RECAST.
 
 A conventional TraCI coupling of the kind used in Veins-style studies, kept

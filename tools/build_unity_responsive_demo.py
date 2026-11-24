@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Build a Unity-recording demo package for a mined responsive scenario.
 
 Writes replay JSONs for the Unity project (DT/), which is not included in this repository.

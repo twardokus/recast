@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Run a batch of digital-twin experiments from a TOML spec and aggregate results.
 
 Usage:

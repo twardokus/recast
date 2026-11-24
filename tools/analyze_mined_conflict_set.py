@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Plot aggregate outcomes across mined intersection-conflict scenarios."""
 
 from __future__ import annotations

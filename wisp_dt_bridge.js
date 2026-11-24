@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Deze Lyu, Geoff Twardokus
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 // Run node wisp_dt_bridge.js; the constants below select the TCP and WebSocket endpoints.
 
 const http = require('http');

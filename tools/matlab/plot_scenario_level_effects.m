@@ -1,3 +1,5 @@
+% Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 % Plot scenario-level RECAST effects with 95% bootstrap confidence intervals.
 %
 % Usage from the repository root:

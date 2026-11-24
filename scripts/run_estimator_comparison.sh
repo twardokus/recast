@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 set -euo pipefail
 
 APP="${APP:-build-release/app}"

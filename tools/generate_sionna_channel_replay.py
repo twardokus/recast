@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Generate replayable V2V channel events from logged trajectories.
 
 The output CSV can be consumed by the C++ runner with:

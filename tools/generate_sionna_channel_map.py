@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Generate a spatial V2V channel map for runtime lookup.
 
 The output CSV is keyed by quantized SUMO coordinates rather than simulation

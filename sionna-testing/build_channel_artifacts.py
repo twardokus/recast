@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Build visual artifacts for the Sionna channel-replay integration.
 
 This script intentionally writes all generated files under

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python make_perturbations.py <junction_dir> <x> <y> [--target ID ...] [--scenarios C10 C12 ...] [--seeds 5] [--out FILE]
 

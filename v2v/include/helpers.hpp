@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 #ifndef CV_DIGITAL_TWIN_HELPERS_HPP
 #define CV_DIGITAL_TWIN_HELPERS_HPP
 

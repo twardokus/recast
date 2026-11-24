@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Build a small SUMO/OSM-aligned Sionna validation scene.
 
 Default mode uses the Bailey SUMO scenario (sumo_scenarios/sumo_scenarios/bailey/), which is

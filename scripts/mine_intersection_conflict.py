@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Mine SUMO intersection-crossing conflicts for responsiveness evaluation.
 
 The script builds two-vehicle crossing scenarios (plus background traffic)

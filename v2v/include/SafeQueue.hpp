@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 #ifndef SAFEQUEUE_H
 #define SAFEQUEUE_H
 

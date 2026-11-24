@@ -1,3 +1,5 @@
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 //
 // Created by Geoff Twardokus on 2/17/24.
 //

@@ -1,3 +1,5 @@
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 # FindSUMO
 # --------
 # Locates the libsumo C++ headers and library (libsumocpp).

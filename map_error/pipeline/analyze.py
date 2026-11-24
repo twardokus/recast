@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python analyze.py <junction_dir> [--scenarios C10 C12 ...] [--cm cm] [--out <dir>]
 

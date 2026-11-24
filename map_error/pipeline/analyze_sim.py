@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python analyze_sim.py <harness output dir with link_metrics.csv> [--out <dir>]
 

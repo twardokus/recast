@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Summarize safety outcomes for replay vs responsive RECAST runs."""
 
 from __future__ import annotations

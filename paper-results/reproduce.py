@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Run the paper-results experiments and report them next to the published numbers.
 
 Targets (paper section -> spec in paper-results/specs/):

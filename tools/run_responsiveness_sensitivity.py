@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Run a compact sensitivity analysis for RECAST responsive safety behavior."""
 
 from __future__ import annotations

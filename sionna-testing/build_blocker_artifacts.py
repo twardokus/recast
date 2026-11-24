@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Build a Sionna LOS-blockage validation case.
 
 The test creates a simple metal wall at x=10 m. Vehicle 0 is fixed at the

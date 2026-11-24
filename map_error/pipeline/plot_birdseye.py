@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python plot_birdseye.py <unity_site.json> <osm.net.xml.gz> <scenario_manifest.csv> <out.png>"""
 

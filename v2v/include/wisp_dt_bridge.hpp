@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Deze Lyu, Geoff Twardokus
+// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 //
 // wisp_dt_bridge.hpp
 //
@@ -490,7 +490,7 @@ namespace wisp::dt::detail {
 		const std::string& tcp_host, const std::string& tcp_port,
 		const std::string& ws_host, const std::string& ws_port,
 		const std::string& origin, const std::string& token) {
-		return std::string(R"JS(// Copyright (c) 2026 Deze Lyu, Geoff Twardokus
+		return std::string(R"JS(// Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 // Run node wisp_dt_bridge.js; the constants below select the TCP and WebSocket endpoints.
 
 const http = require('http');

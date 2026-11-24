@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Aggregate large-scale responsiveness safety experiments."""
 
 from __future__ import annotations

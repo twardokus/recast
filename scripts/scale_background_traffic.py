@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 """Write background-traffic density variants of mined conflict scenarios.
 
 For each scenario directory containing routes.rou.xml, writes

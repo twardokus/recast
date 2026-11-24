@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Deze Lyu
+# Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
 
 """Usage: python radio_figures.py <junction_dir> <edge_id> <dist_before_junction_m> <variant> [<variant> ...] [--half 200]
 

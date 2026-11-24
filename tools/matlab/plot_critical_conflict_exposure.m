@@ -1,3 +1,5 @@
+% Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+
 % Plot critical conflict exposure by mined scenario.
 %
 % Usage from the repository root:
