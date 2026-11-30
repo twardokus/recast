@@ -8,11 +8,23 @@ Scripts and experiment specs for reproducing, or approximating, the evaluation i
 | `stress` | Sec. 6.1.3: heavy-tailed noise and hard-braking stress tests | `ctckff_stress.toml` | 90 | 3 min |
 | `table3` | Table 3, Sec. 6.2.3: outcome sensitivity | `table3_sensitivity.toml` | 4,400 | 7 min |
 | `fig11-12` | Figs. 11–12, Sec. 6.2.2: responsive vs. trace replay | `fig11_12_responsive_vs_replay.toml` | 6,000 | 19 min |
-| `nysdot` | Sec. 6.2.1: urban emergency braking and TTC violations | `nysdot_urban.toml` | 10 | 4.5 min |
 
-¹ Wall time on an 18-core Mac with all cores in use (about 35 minutes for everything). Each simulation is single-threaded; the runner spreads runs across cores.
+¹ Wall time on an 18-core Mac with all cores in use (about 30 minutes for all four targets). Each simulation is single-threaded; the runner spreads runs across cores.
 
-## Quick start
+## Quick start with Docker (recommended)
+
+The image pins SUMO to the exact build used for the published numbers and compiles RECAST with its tests. Building it takes about 5–10 minutes; it needs Docker and about 1.3 GB of disk.
+
+```bash
+docker build -t recast .
+mkdir -p paper-results/out
+docker run --rm -v "$PWD/paper-results/out:/recast/paper-results/out" recast \
+    python3 paper-results/reproduce.py --quick     # or drop --quick for the full runs, or name targets
+```
+
+Reports and results appear in `paper-results/out/` on the host. Results from the image agree with the paper statistically rather than digit for digit; see the [platform note](#platform-note). Give Docker as many CPUs as you can spare: the runs are spread across cores, so wall time scales with them.
+
+## Quick start without Docker
 
 1. Build the simulator (see the top-level [README](../README.md)) into `build-release/`, `build/` or `cmake-build-release/`, or point `CVDT_APP` at the `app` binary.
 2. `fig11-12` also needs SUMO's Python tools for the TraCI baseline: set `SUMO_HOME` (the default is `~/sumo`).
@@ -20,8 +32,8 @@ Scripts and experiment specs for reproducing, or approximating, the evaluation i
 
 ```bash
 python3 paper-results/reproduce.py --quick        # smoke check: a few seeds per target, about 8 minutes
-python3 paper-results/reproduce.py                # everything at the paper's sample sizes
-python3 paper-results/reproduce.py table2 nysdot  # selected targets
+python3 paper-results/reproduce.py                # all four targets at the paper's sample sizes
+python3 paper-results/reproduce.py table2 stress  # selected targets
 python3 paper-results/reproduce.py --report-only  # rebuild the reports from existing results
 ```
 
@@ -61,10 +73,6 @@ The same 20 scenarios with 100 Monte Carlo runs each, under three arms:
 
 The report has the headline gains (separation, PET, critical TCA, and collision rates) with 95% CIs. `tools/plot_responsive_vs_replay.py` writes Fig. 11 (closest separation per scenario for the three arms) and Fig. 12 (per-scenario gains of RECAST over trace replay).
 
-### Sec. 6.2.1: urban safety benefit (`nysdot`)
-
-The Rochester-area OSM network in `scenarios/sumo/rit/` (about 4.8 × 3.2 km). Its SUMO passenger demand was calibrated from New York State DOT traffic counts; no NYSDOT data is included or needed. The spec runs 10 simulated minutes with and without V2V response, over 5 seeds. Reported per vehicle: emergency-braking onsets (deceleration above 80% of the vehicle's maximum), and safety-hazard onsets (distinct episodes of same-lane TTC ≤ 4 s, or crossing TCA ≤ 4 s with DCA ≤ 8 m). Also reported: collisions, V2V alerts, and vehicle counts and peak density.
-
 ## Differences from the paper's setup
 
 - **Channel.** The RECAST arms here use the built-in stochastic channel, and they reproduce the published Table 3 and Figs. 11–12 exactly. The ray-traced C-V2X channel (not in this release) can be plugged in as a precomputed map with `--channel-model spatial-replay --channel-map-csv <map>`.
@@ -81,13 +89,22 @@ Full-size runs of every target on this code, compared with the paper:
 | Stress tests | **Match**: CTC-KFF e_h 2.6–2.8 m and NIS 0.96–0.98 under Student-t noise and hard braking, as stated in Sec. 6.1.3. |
 | Table 3 | **Exact match**: all 22 rows (CR, CS, PET). |
 | Figs. 11–12 | **Exact match**: separation gain 4.68 ± 0.75 m (max 8.60 m), PET gain 3.78 ± 0.26 s (max 4.35 s), pair collisions 26.5% → 3.8%. |
-| Sec. 6.2.1 | **Not reproduced** with this scenario; see below. |
 
-The simulator is deterministic for a given seed, so the matching targets should give these numbers on any machine with the same SUMO version. Other SUMO versions can shift individual runs.
+### Platform note
 
-### Sec. 6.2.1 status
+The simulator is deterministic for a given seed on a given platform. The exact matches above are from macOS (Apple clang, libc++) with the pinned SUMO build. On Linux, including the Docker image, the C++ standard library (libstdc++) turns the same random seed into different samples for `std::normal_distribution` and the other distributions used for measurement noise, reaction times and packet loss. Individual runs therefore differ, and the results agree statistically rather than digit for digit. Runs without random driver behavior (the no-V2V rows of Table 3) are identical across platforms.
 
-With `scenarios/sumo/rit/` as configured here, V2V response does not show the paper's benefit. Mean ± 95% CI over 5 seeds:
+Full-size results from the Docker image (Linux, GCC 13), with the paper in parentheses:
+
+- **Table 2**: within rounding of the paper in most cells, and within about 1 m everywhere; e.g., at d_max = 10 s, e_h is 2.8 (2.7) m for CTC-KFF and e_p is 125.4 (126.4) m for arrival-time filtering.
+- **Stress tests**: CTC-KFF e_h 2.6–2.8 m and NIS 0.96–0.98, as stated in the paper.
+- **Table 3**: all no-V2V rows identical; closest separation within about 0.2 m and PET within about 0.2 s; collision rates within 1–7 collisions out of 200 runs per row (e.g., default V2V 5.0% (7.5%)), comparable to the seed-to-seed variation at 10 runs per scenario. Every conclusion of the table holds.
+
+Other SUMO versions can also shift individual runs.
+
+## Not part of the evaluation: Sec. 6.2.1
+
+`specs/nysdot_urban.toml` (run with `python3 paper-results/reproduce.py nysdot`, about 4.5 minutes) approximates the urban study of Sec. 6.2.1 on the Rochester-area network in `scenarios/sumo/rit/` (about 4.8 × 3.2 km), 10 simulated minutes with and without V2V response over 5 seeds. The traffic demand used for the paper is not part of this release, and with the demand included here the study does **not** reproduce the published result, so it is excluded from the evaluated results and from `reproduce.py`'s default targets. Mean ± 95% CI over 5 seeds:
 
 | Metric | No V2V | V2V |
 |---|---|---|
@@ -97,4 +114,4 @@ With `scenarios/sumo/rit/` as configured here, V2V response does not show the pa
 | Collisions per run | 21.8 ± 2.2 | 32.0 ± 3.6 |
 | Peak density (veh/km²) | 6.4 | 8.6 |
 
-The paper reports about 4 TTC violations per vehicle without V2V, nearly eliminated with V2V, and a tenfold drop in emergency braking at 800 vehicles/km². The demand and settings that produced those numbers still need to be identified. Note that onset counts use the 1 ms simulation step, so a single vehicle whose deceleration hovers at the threshold can add thousands of onsets to one run (seed 1 of the no-V2V arm); the report therefore also shows medians.
+The paper reports about 4 TTC violations per vehicle without V2V, nearly eliminated with V2V, and a tenfold drop in emergency braking at 800 vehicles/km². Note that onset counts use the 1 ms simulation step, so a single vehicle whose deceleration hovers at the threshold can add thousands of onsets to one run (seed 1 of the no-V2V arm); the report therefore also shows medians.

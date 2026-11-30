@@ -1,0 +1,12 @@
+.git
+build*/
+cmake-build-*/
+results/
+runtime_logs/
+paper-results/out/
+node_modules/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+.idea/
+.vscode/

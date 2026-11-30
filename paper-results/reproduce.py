@@ -9,14 +9,17 @@ Targets (paper section -> spec in paper-results/specs/):
   stress    Sec. 6.1.3            CTC-KFF heavy-tail / maneuver tests  ctckff_stress.toml
   table3    Table 3, Sec. 6.2.3   sensitivity of the V2V benefit       table3_sensitivity.toml
   fig11-12  Figs. 11-12, 6.2.2    responsive vs. trace replay          fig11_12_responsive_vs_replay.toml
+
+Not part of the evaluated results (run only when named explicitly; see paper-results/README.md):
+
   nysdot    Sec. 6.2.1            urban emergency braking / TTC        nysdot_urban.toml
 
 Each target runs its spec with experiments/run_experiments.py (completed runs are reused, so an
 interrupted batch resumes) and then writes <out>/<target>.md with our numbers beside the paper's.
 
 Usage:
-    python3 paper-results/reproduce.py                 # everything, full size
-    python3 paper-results/reproduce.py table2 nysdot   # selected targets
+    python3 paper-results/reproduce.py                 # all evaluated targets, full size
+    python3 paper-results/reproduce.py table2 stress   # selected targets
     python3 paper-results/reproduce.py --quick         # few seeds per target, minutes instead of an hour
     python3 paper-results/reproduce.py --report-only   # rebuild the reports from existing results
 
@@ -329,6 +332,7 @@ class Target:
     spec: str
     quick_seeds: int
     report: Callable[[Path], list[str]]
+    in_all: bool = True   # included when no targets (or "all") are given
 
 
 TARGETS = {
@@ -336,20 +340,26 @@ TARGETS = {
     "stress": Target("ctckff_stress", 2, report_stress),
     "table3": Target("table3_sensitivity", 2, report_table3),
     "fig11-12": Target("fig11_12_responsive_vs_replay", 5, report_figs),
-    "nysdot": Target("nysdot_urban", 1, report_nysdot),
+    "nysdot": Target("nysdot_urban", 1, report_nysdot, in_all=False),
 }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("targets", nargs="*", choices=[*TARGETS, "all"], default=["all"])
+    # Validated below rather than with `choices`: argparse in Python < 3.13 rejects a list default.
+    parser.add_argument("targets", nargs="*", metavar="target", help=f"one or more of: {', '.join([*TARGETS, 'all'])} (default: all)")
     parser.add_argument("--quick", action="store_true", help="few seeds per target (a smoke check, not the paper's statistics)")
     parser.add_argument("--seeds", type=int, help="run only the first N seeds of each spec")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="parallel simulator runs")
     parser.add_argument("--out", type=Path, default=HERE / "out", help="results and reports (default: paper-results/out)")
     parser.add_argument("--report-only", action="store_true", help="only rebuild reports from existing results")
     args = parser.parse_args()
-    names = list(TARGETS) if "all" in args.targets else list(dict.fromkeys(args.targets))
+    args.targets = args.targets or ["all"]
+    unknown = [t for t in args.targets if t not in TARGETS and t != "all"]
+    if unknown:
+        parser.error(f"unknown target(s): {', '.join(unknown)}; choose from {', '.join([*TARGETS, 'all'])}")
+    explicit = [t for t in dict.fromkeys(args.targets) if t != "all"]
+    names = list(dict.fromkeys([*(n for n, t in TARGETS.items() if t.in_all), *explicit])) if "all" in args.targets else explicit
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 

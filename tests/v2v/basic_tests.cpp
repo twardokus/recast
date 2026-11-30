@@ -100,7 +100,7 @@ namespace
 
 // --- Seeded per-entity draws ------------------------------------------------
 
-TEST_CASE("Keyed uniform draws are deterministic and in [0, 1)", "[random]")
+TEST_CASE("Keyed uniform draws are deterministic and in the unit interval", "[random]")
 {
     for (std::uint64_t key = 0; key < 1000; ++key) {
         const double draw = Helpers::keyed_uniform01(7, key);

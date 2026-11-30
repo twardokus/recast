@@ -13,7 +13,14 @@ To reproduce the paper's tables and figures, see [paper-results/](paper-results/
 
 ## Build
 
-Requirements: a C++20 compiler, CMake ≥ 3.10, [SUMO](https://eclipse.dev/sumo/) built with libsumo, Eigen 3, OpenSSL, and Catch2 v3. The experiment scripts need Python ≥ 3.11 (standard library only). Tested on macOS with Apple clang 21, SUMO 1.28, Eigen 5.0, OpenSSL 4.0, and Catch2 3.16.
+The easiest route is the Docker image, which pins every dependency (including the SUMO build used for the paper) and runs the test suite:
+
+```bash
+docker build -t recast .
+docker run --rm -it recast        # shell in /recast, with build-release/app built
+```
+
+To build natively instead: requirements are a C++20 compiler, CMake ≥ 3.10, [SUMO](https://eclipse.dev/sumo/) built with libsumo, Eigen 3, OpenSSL, and Catch2 v3. The experiment scripts need Python ≥ 3.11 (standard library only). Tested on macOS with Apple clang 21, SUMO 1.28, Eigen 5.0, OpenSSL 4.0, and Catch2 3.16.
 
 ```bash
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
