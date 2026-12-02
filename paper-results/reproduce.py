@@ -23,8 +23,8 @@ Usage:
     python3 paper-results/reproduce.py --quick         # few seeds per target, minutes instead of an hour
     python3 paper-results/reproduce.py --report-only   # rebuild the reports from existing results
 
-Only the Python standard library is needed. Figure PDFs for Figs. 11-12 are compiled when
-`tectonic` is on PATH; the pgfplots sources and data files are written either way.
+Only the Python standard library is needed. The fig11-12 target also needs `tectonic` on PATH to
+compile the figure PDFs (the Docker image includes it).
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ import gzip
 import math
 import os
 import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -239,10 +240,15 @@ PAPER_FIGS = [
 
 def report_figs(results: Path) -> list[str]:
     load_runs(results)
+    figures = results / "figures"
+    for stale in figures.glob("fig1[12]_*.pdf"):
+        stale.unlink()
     subprocess.run([sys.executable, str(REPO / "tools" / "plot_responsive_vs_replay.py"), str(results)],
                    check=True, stdout=subprocess.DEVNULL)
-    figures = results / "figures"
     pdfs = sorted(p.name for p in figures.glob("fig1[12]_*.pdf"))
+    missing = {"fig11_separation.pdf", "fig12_improvement.pdf"} - set(pdfs)
+    if missing:
+        raise RuntimeError(f"tectonic did not produce {', '.join(sorted(missing))} in {figures}")
     return [
         "# Figs. 11-12: responsive evaluation vs. trace replay",
         "",
@@ -254,7 +260,7 @@ def report_figs(results: Path) -> list[str]:
         "",
         f"Figure sources: `{figures.relative_to(REPO) if figures.is_relative_to(REPO) else figures}/` — `fig11_separation.tex` (Fig. 11), "
         "`fig12_improvement.tex` (Fig. 12), their `.dat` data, and `per_scenario.csv`. "
-        + (f"Compiled: {', '.join(pdfs)}." if pdfs else "Install `tectonic` to compile the PDFs."),
+        + f"Compiled: {', '.join(pdfs)}.",
     ]
 
 
@@ -360,6 +366,9 @@ def main() -> int:
         parser.error(f"unknown target(s): {', '.join(unknown)}; choose from {', '.join([*TARGETS, 'all'])}")
     explicit = [t for t in dict.fromkeys(args.targets) if t != "all"]
     names = list(dict.fromkeys([*(n for n, t in TARGETS.items() if t.in_all), *explicit])) if "all" in args.targets else explicit
+    if "fig11-12" in names and not shutil.which("tectonic"):
+        parser.error("the fig11-12 target needs tectonic on PATH to compile the figures "
+                     "(https://tectonic-typesetting.github.io/; the Docker image includes it)")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 

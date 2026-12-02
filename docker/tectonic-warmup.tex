@@ -1,0 +1,38 @@
+% Copyright (c) 2027 Geoff Twardokus, Deze Lyu, and Hanif Rahbari
+%
+% Compiled once while building the Docker image so that tectonic caches every TeX file the
+% Figs. 11-12 sources (tools/plot_responsive_vs_replay.py) need; the figures then compile offline.
+\documentclass[border=2pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=6cm, height=4cm, ybar=0pt, bar width=3pt, ymin=0, clip=false, ylabel={y (m)},
+  xlabel={x}, xtick=data, xticklabels={A,B}, x tick label style={font=\scriptsize},
+  y tick label style={font=\scriptsize}, label style={font=\small},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=-1, draw=none,
+    /tikz/every even column/.append style={column sep=0.3cm}},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.2cm,0.12cm);}]
+\addplot[fill=gray!55, draw=black, line width=0.2pt,
+  error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}]
+  table[x=x, y=y, y error=e, row sep=\\] {x y e\\ 1 2 0.5\\ 2 3 0.4\\};
+\legend{a}
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.6cm}, width=4.3cm, height=4.6cm,
+  xmin=0.4, xmax=1.6, xtick=\empty, y tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small}]
+\nextgroupplot[title={a}, ylabel={b}, ymin=-0.20]
+\draw[gray, dashed] (axis cs:0.4,0) -- (axis cs:1.6,0);
+\addplot[only marks, mark=*, mark size=1.4pt, color=green!55!black,
+  error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt, green!55!black}]
+  table[x=x, y=y, y error=e, row sep=\\] {x y e\\ 1 2 0.5\\};
+\addplot[only marks, mark=-, mark size=14pt, line width=1.6pt, color=black]
+  table[x=x, y=y, row sep=\\] {x y\\ 1 2\\};
+\nextgroupplot[title={c}, ylabel={d}]
+\addplot[only marks, mark=*] table[x=x, y=y, row sep=\\] {x y\\ 1 1\\};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

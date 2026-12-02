@@ -36,12 +36,37 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build --target sumo libsumocpp -j"$(nproc)" \
     && rm -rf build .git tests docs
 
+# ---------------------------------------------------------------------------- tectonic
+# Compiles the Figs. 11-12 PDFs. The warm-up build caches the TeX bundle files the figures
+# need, so they compile without network access at run time.
+FROM ubuntu:24.04 AS tectonic
+
+ARG TECTONIC_VERSION=0.17.0
+ARG TARGETARCH
+ENV DEBIAN_FRONTEND=noninteractive \
+    TECTONIC_CACHE_DIR=/opt/tectonic-cache
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN case "${TARGETARCH:-amd64}" in \
+        amd64) arch=x86_64 ;; \
+        arm64) arch=aarch64 ;; \
+        *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-${arch}-unknown-linux-musl.tar.gz" \
+        | tar -xz -C /usr/local/bin tectonic
+
+COPY docker/tectonic-warmup.tex /tmp/warmup/
+RUN cd /tmp/warmup && tectonic --chatter minimal tectonic-warmup.tex && rm -rf /tmp/warmup
+
 # ---------------------------------------------------------------------------- RECAST
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     SUMO_HOME=/opt/sumo \
-    PATH=/opt/sumo/bin:$PATH
+    PATH=/opt/sumo/bin:$PATH \
+    TECTONIC_CACHE_DIR=/opt/tectonic-cache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential cmake python3 \
@@ -50,6 +75,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=sumo /opt/sumo /opt/sumo
+COPY --from=tectonic /usr/local/bin/tectonic /usr/local/bin/tectonic
+COPY --from=tectonic /opt/tectonic-cache /opt/tectonic-cache
 
 WORKDIR /recast
 COPY . .

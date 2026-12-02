@@ -39,7 +39,7 @@ python3 paper-results/reproduce.py --report-only  # rebuild the reports from exi
 
 Results go to `paper-results/out/` (gitignored). Each target writes `out/<target>.md`, which shows our numbers beside the published ones, and keeps every run under `out/<spec name>/runs/` along with `runs.csv` (one row per run) and `summary.csv`. Completed runs are reused, so an interrupted batch can be resumed by running the same command again. `--quick` runs the first seeds of each spec, so a later full run builds on them. Use `--jobs N` to limit parallelism.
 
-Python ≥ 3.11 with the standard library is enough. For Figs. 11–12 the PDFs are compiled only when [`tectonic`](https://tectonic-typesetting.github.io/) is on `PATH`; the pgfplots sources (`fig11_separation.tex`, `fig12_improvement.tex`) and their `.dat` data are always written to `out/fig11_12_responsive_vs_replay/figures/`.
+Python ≥ 3.11 with the standard library is enough for the scripts. The `fig11-12` target also requires [`tectonic`](https://tectonic-typesetting.github.io/) on `PATH` (the Docker image includes it); it compiles the figures from their pgfplots sources (`fig11_separation.tex`, `fig12_improvement.tex`), which are written with their `.dat` data to `out/fig11_12_responsive_vs_replay/figures/`.
 
 Each spec can also be run directly with the general experiment runner, e.g. `python3 experiments/run_experiments.py paper-results/specs/table3_sensitivity.toml --output paper-results/out`; see [experiments/README.md](../experiments/README.md) for the spec format and the full list of metrics.
 
