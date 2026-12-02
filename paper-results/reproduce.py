@@ -54,6 +54,45 @@ from make_paper_tables import history, num, scenario_means, scenario_pet  # noqa
 
 # --------------------------------------------------------------------------- helpers
 
+IN_DOCKER = os.environ.get("RECAST_DOCKER") == "1"
+
+
+def shown(path: Path) -> str:
+    """Path as the user should look for it: relative to the repository root when inside it, which in the
+    Docker image (repository at /recast) is also where it appears on the host through the documented mount."""
+    return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
+
+
+def is_mounted(path: Path) -> bool:
+    """Whether path is on a bind mount or volume (and so outlives the container), from /proc/self/mountinfo."""
+    try:
+        points = [Path(line.split()[4]) for line in Path("/proc/self/mountinfo").read_text().splitlines()]
+    except OSError:
+        return False
+    return any(point != Path("/") and (path == point or path.is_relative_to(point)) for point in points)
+
+
+def where_note(out: Path) -> str:
+    if not IN_DOCKER:
+        return ""
+    if not is_mounted(out):
+        return (f"   (these are inside the container under {out} and are deleted when it exits;\n"
+                f"    copy them out with `docker cp` first, or rerun with the `-v` mount shown above)\n")
+    return (f"   (paths are relative to the repository on your machine: the container writes to {out},\n"
+            f"    which the documented `docker run -v` command maps to paper-results/out in your clone)\n")
+
+
+def outputs_message(name: str, target: "Target", out: Path) -> str:
+    results = out / target.spec
+    lines = [f"== {name} finished. Outputs:",
+             f"   report (our values beside the paper's): {shown(out / f'{name}.md')}",
+             f"   per-run data: {shown(results)}/ (runs.csv: one row per run; summary.csv: per-variant "
+             f"statistics; runs/: each run's output files)"]
+    if name == "fig11-12":
+        lines.append(f"   figures: {shown(results / 'figures')}/ (fig11_separation.pdf, fig12_improvement.pdf, "
+                     f"their .tex/.dat sources, per_scenario.csv)")
+    return "\n".join(lines) + "\n" + where_note(out)
+
 
 def mean(values) -> float:
     values = [v for v in values if math.isfinite(v)]
@@ -371,6 +410,14 @@ def main() -> int:
                      "(https://tectonic-typesetting.github.io/; the Docker image includes it)")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if IN_DOCKER and not is_mounted(out):
+        print(f"""
+WARNING: {out} is not mounted from your machine, so every result will be deleted when this
+container exits. To keep them, stop now (Ctrl-C) and run from the repository root instead:
+
+    mkdir -p paper-results/out
+    docker run --rm -v "$PWD/paper-results/out:{out}" recast python3 paper-results/reproduce.py ...
+""", flush=True)
 
     failed = []
     for name in names:
@@ -388,7 +435,10 @@ def main() -> int:
                 failed.append(name)
         report = "\n".join(target.report(results)) + "\n"
         (out / f"{name}.md").write_text(report)
-        print(f"\n{report}\nwrote {out / f'{name}.md'}\n", flush=True)
+        print(f"\n{report}\n{outputs_message(name, target, out)}", flush=True)
+    if len(names) > 1:
+        print("== All targets finished. Reports:\n" + "".join(f"   {shown(out / f'{n}.md')}\n" for n in names)
+              + where_note(out), flush=True)
     return 1 if failed else 0
 
 

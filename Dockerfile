@@ -66,7 +66,8 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive \
     SUMO_HOME=/opt/sumo \
     PATH=/opt/sumo/bin:$PATH \
-    TECTONIC_CACHE_DIR=/opt/tectonic-cache
+    TECTONIC_CACHE_DIR=/opt/tectonic-cache \
+    RECAST_DOCKER=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential cmake python3 \
