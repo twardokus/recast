@@ -4,12 +4,16 @@ Source code for *RECAST: Responsive Digital Shadowing for Closed-Loop Evaluation
 
 To reproduce the paper's tables and figures, see [paper-results/](paper-results/README.md).
 
-### Not included in this release
+### Available from the authors upon request
 
-- **Commercial OBU (Cohda) and SDR / C-V2X sidelink code.** These are derived from license-restricted material. The field-validation results (Sec. 5.3, Figs. 7–9) and the SPS resource-exhaustion jamming study (Sec. 6.2.4) depend on them.
-- **The augmented, GPU-accelerated Sionna RT tracer** (sidelink waveforms, relevance-bounded trimming; Sec. 5.2–5.3, Fig. 14). The simulator accepts precomputed channel maps (`--channel-model spatial-replay`), and the experiments here default to the built-in stochastic channel.
-- **The Unity digital-shadow project** (Sec. 3.3, Appendix C).
-- **Field and recorded datasets**: the downtown lidar/GPS/BSM traces behind Fig. 10, and the augmented uniD dataset (Appendix D).
+- **GPU ray-tracing extensions**: our Sionna RT extensions for C-V2X sidelink signals and relevance-bounded trimming (Sec. 5.2–5.3). The simulator accepts precomputed channel maps (`--channel-model spatial-replay`; see [sionna-testing/](sionna-testing/README.md)), and the experiments in this repository use the built-in stochastic channel.
+- **Unity project**: the automated twinning pipeline and the desktop and WebGL builds (Sec. 5.1, Appendix C). [map_error/](map_error/README.md) contains the scripts of the map-error study, which need this project and a GPU.
+- **Generated datasets**: the datasets described in Appendix D, which are not released publicly for privacy reasons.
+
+### Not included
+
+- **Commercial OBU and C-V2X sidelink implementations**: the Cohda OBU interfaces and our SDR-based sidelink code, which are derived from license-restricted material. The field results of Sec. 5.3 and the SPS resource-exhaustion attack of Sec. 6.2.4 depend on them.
+- **Recorded vehicle data**: the lidar, GPS, and V2V message traces used in Sec. 6.1, which cannot be released because of licensing and privacy restrictions. The CTC-KFF properties evaluated on these data are also evaluated on simulated ground truth (Table 2 and the stress tests), which [paper-results/](paper-results/README.md) reproduces.
 
 ## Build
 
@@ -63,13 +67,13 @@ Use `--channel-model` to select the channel behavior:
 - `replay`: time-indexed replay from `--channel-replay-csv`; useful for reproducing a fixed trajectory.
 - `spatial-replay`: position-indexed lookup from `--channel-map-csv`; intended for closed-loop SUMO runs where vehicles can react and diverge from a precomputed trajectory.
 
-Example spatial replay run with the small channel map that ships with the repository:
+Example spatial replay run with one of the small example maps in [sionna-testing/](sionna-testing/README.md):
 
 ```bash
 ./build-release/app \
   --path experiments/configs/deterministic.conf \
   --channel-model spatial-replay \
-  --channel-map-csv sionna-testing/osm-artifacts/channel_maps/deterministic_spatial_smoke_channel_map.csv \
+  --channel-map-csv sionna-testing/deterministic_spatial_smoke_channel_map.csv \
   --results-root results \
   --run-name deterministic-spatial
 ```

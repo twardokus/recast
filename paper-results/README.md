@@ -77,7 +77,7 @@ The report has the headline gains (separation, PET, critical TCA, and collision 
 
 - **Channel.** The RECAST arms here use the built-in stochastic channel, and they reproduce the published Table 3 and Figs. 11–12 exactly. The ray-traced C-V2X channel (not in this release) can be plugged in as a precomputed map with `--channel-model spatial-replay --channel-map-csv <map>`.
 - **Jamming.** Table 3's jamming rows drop the right-of-way violator's BSMs at the given rate. The SPS resource-exhaustion attack of Sec. 6.2.4 and its city-scale scenario are not included.
-- **Not covered here**: Fig. 10 (needs the recorded downtown dataset and the smoothing baselines), Fig. 5 (needs Sionna and the Unity scenes), and Figs. 7–9 and 14 (field hardware and GPU ray tracing).
+- **Not covered here**: Fig. 10 (needs the recorded downtown dataset and the smoothing baselines), Fig. 5 (needs Sionna and the Unity scenes), and Figs. 7–9 and 15 (field hardware and GPU ray tracing).
 
 ## Expected results
 

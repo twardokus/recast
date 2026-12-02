@@ -1,9 +1,0 @@
-<routes>
-  <vType id="car" accel="2.6" decel="4.5" length="4.5" maxSpeed="8"/>
-  <vehicle id="veh0" type="car" depart="0" departSpeed="8" departPos="297.742">
-    <route edges="-20120605#0"/>
-  </vehicle>
-  <vehicle id="veh1" type="car" depart="0" departSpeed="8" departPos="0.000">
-    <route edges="-20129337#0"/>
-  </vehicle>
-</routes>

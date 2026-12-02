@@ -19,6 +19,7 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+.cache/
 .idea/
 .vscode/
 .DS_Store

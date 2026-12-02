@@ -1,2 +1,0 @@
-label,sender_id,receiver_ids,receiver_count,sionna_rows,delivered_rows,distance_min_m,distance_max_m,sionna_path_gain_min_db,sionna_path_gain_max_db,fspl_path_gain_rmse_db,rician_path_gain_rmse_db,rayleigh_path_gain_rmse_db,topdown_clear_rows,topdown_blocked_rows
-synthetic_broadcast_trace,0,all,4,84,30,35.329,233.932,-97.060,-73.851,5.577,6.608,8.201,0,84

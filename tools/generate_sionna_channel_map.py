@@ -298,8 +298,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    os.environ.setdefault("MPLCONFIGDIR", str(REPO_ROOT / "sionna-testing" / "osm-artifacts" / "cache" / "matplotlib"))
-    os.environ.setdefault("DRJIT_CACHE_DIR", str(REPO_ROOT / "sionna-testing" / "osm-artifacts" / "cache" / "drjit"))
+    os.environ.setdefault("MPLCONFIGDIR", str(REPO_ROOT / ".cache" / "matplotlib"))
+    os.environ.setdefault("DRJIT_CACHE_DIR", str(REPO_ROOT / ".cache" / "drjit"))
     generate(args)
 
 
